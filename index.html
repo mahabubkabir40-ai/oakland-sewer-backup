@@ -92,17 +92,112 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": [
+        "HomeAndConstructionBusiness",
+        "EmergencyService"
+      ],
       "@id": "https://oaklandsewerpros.com/#organization",
       "name": "Oakland Sewer Pros",
       "url": "https://oaklandsewerpros.com/",
       "telephone": "+12488258312",
-      "description": "Oakland Sewer Pros helps Oakland County, Michigan homeowners reach a local cleanup crew for sewer backup cleanup, sewage extraction, flooded basement cleanup, water damage restoration, sump pump repair, and basement sanitization after a flood or sewage backup.",
+      "priceRange": "$$",
+      "description": "Oakland Sewer Pros connects Oakland County, Michigan homeowners with local 24/7 emergency crews for water damage restoration, frozen and burst pipe drying, flooded basement pumping, sewer backup cleanup, sewage extraction, sump pump repair, and basement sanitization.",
       "logo": "https://oaklandsewerpros.com/apple-touch-icon.png",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Oakland County, Michigan"
-      }
+      "image": "https://oaklandsewerpros.com/apple-touch-icon.png",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Oakland County, Michigan"
+        },
+        {
+          "@type": "City",
+          "name": "Royal Oak",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Troy",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Birmingham",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Berkley",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Clawson",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Southfield",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Oak Park",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Madison Heights",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Ferndale",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -130,10 +225,10 @@
     },
     {
       "@type": "Question",
-      "name": "Which Oakland County cities have their own sewer pages?",
+      "name": "Which Oakland County cities have their own sewer and water damage pages?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Royal Oak, Troy, Birmingham, Berkley, and Clawson. Berkley's sewer is a combined gravity pipe. Troy discharges through three districts. Birmingham's system is gravity and the city owns no pump stations. Open the city where the house stands."
+        "text": "Royal Oak, Troy, Birmingham, Berkley, Clawson, Southfield, Oak Park, Madison Heights, and Ferndale. Each city page covers local housing stock, drainage districts, and water or sewage cleanup steps."
       }
     },
     {
@@ -190,7 +285,7 @@
                 <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             <div class="nav-dropdown absolute left-0 mt-1.5 w-48 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50">
-                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a><a href="/southfield" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Southfield</a><a href="/oak-park" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Oak Park</a><a href="/madison-heights" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Madison Heights</a><a href="/ferndale" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Ferndale</a>
             </div>
         </div>
         <a href="/about" class="text-slate-200 hover:text-white transition-colors">About</a>
@@ -203,7 +298,7 @@
             <p class="px-4 pt-2 pb-1 text-sm font-outfit font-bold text-ink-900">Services</p>
             <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Basement Sanitization</a>
             <p class="px-4 pt-3 pb-1 text-sm font-outfit font-bold text-ink-900 border-t border-stone-200 mt-1">Service areas</p>
-            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a><a href="/southfield" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Southfield</a><a href="/oak-park" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Oak Park</a><a href="/madison-heights" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Madison Heights</a><a href="/ferndale" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Ferndale</a>
             <div class="border-t border-stone-200 mt-1 pt-1">
                 <a href="/about" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">About</a>
                 <a href="/contact" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Contact</a>
@@ -227,7 +322,7 @@
             </div>
             <div class="max-w-5xl">
                 <h1 class="text-[1.75rem] sm:text-[2.5rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">24/7 Emergency Sewer Backup &amp; Sewage Cleanup in Oakland County, MI</h1>
-                <p class="text-base text-slate-200 mt-4 md:mt-5 leading-[1.62] max-w-[65ch]">24/7 Live Emergency Dispatch: Average arrival time of 30–45 minutes across Oakland County. Dispatched certified response teams arrive equipped with commercial truck-mounted extraction units, industrial dehumidifiers, and thermal moisture sensors to stop damage fast. We provide direct insurance billing to all major carriers to minimize your out-of-pocket costs.</p>
+                <p class="text-base text-slate-200 mt-4 md:mt-5 leading-[1.62] max-w-[65ch]">Call one local number to reach a 24/7 Oakland County cleanup and restoration crew for sewer backups, burst winter pipes, flooded basements, and structural drying. Crews arrive with truck-mounted extractors, moisture meters, and written scope for your insurance carrier.</p>
                 <p class="text-sm text-slate-300 mt-3.5 leading-relaxed max-w-[65ch]">County pages: <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/sewer-backup-cleanup">sewage cleanup and sewer backup in Oakland County</a>, <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/flooded-basement-cleanup">basement flood cleanup in Oakland County</a>, and <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/water-damage-restoration">water damage restoration</a>. If a drain backed up, that is sewage, not a rain flood.</p>
                 <div class="mt-5 md:mt-7"><a href="tel:2488258312" class="cta-call inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-outfit font-bold text-base rounded-md w-full sm:w-auto tabular-nums "><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Call (248) 825-8312 — 24/7 Live Emergency Dispatch</span></a></div>
             </div>
@@ -338,6 +433,18 @@
             </div><div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
                 <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">Clawson</h3>
                 <ul class="space-y-2 text-sm"><li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/clawson">Clawson overview</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-sewer-cleanup">Sewer Backup Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-sewage-extraction">Sewage Extraction</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-flooded-basement">Flooded Basement Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-sump-pump-repair">Sump Pump Repair</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-basement-sanitization">Basement Sanitization</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/clawson-water-damage-restoration">Water Damage Restoration</a></li></ul>
+            </div><div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
+                <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">Southfield</h3>
+                <ul class="space-y-2 text-sm"><li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/southfield">Southfield overview</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/southfield-sewer-cleanup">Sewer Backup Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/southfield-flooded-basement">Flooded Basement Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/southfield-water-damage-restoration">Water Damage Restoration</a></li></ul>
+            </div><div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
+                <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">Oak Park</h3>
+                <ul class="space-y-2 text-sm"><li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/oak-park">Oak Park overview</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/oak-park-sewer-cleanup">Sewer Backup Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/oak-park-flooded-basement">Flooded Basement Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/oak-park-water-damage-restoration">Water Damage Restoration</a></li></ul>
+            </div><div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
+                <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">Madison Heights</h3>
+                <ul class="space-y-2 text-sm"><li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/madison-heights">Madison Heights overview</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/madison-heights-sewer-cleanup">Sewer Backup Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/madison-heights-flooded-basement">Flooded Basement Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/madison-heights-water-damage-restoration">Water Damage Restoration</a></li></ul>
+            </div><div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
+                <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">Ferndale</h3>
+                <ul class="space-y-2 text-sm"><li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/ferndale">Ferndale overview</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/ferndale-sewer-cleanup">Sewer Backup Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/ferndale-flooded-basement">Flooded Basement Cleanup</a></li><li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/ferndale-water-damage-restoration">Water Damage Restoration</a></li></ul>
             </div></div>
             <div class="mt-14 pt-10 border-t border-stone-200">
                 <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Find your city and the job</h2>
@@ -383,7 +490,7 @@
             <label for="home-location" class="block text-sm font-semibold text-ink-900 mb-1.5">City</label>
             <select id="home-location" name="location" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
                 <option value="">Select a city</option>
-                <option value="Royal Oak">Royal Oak</option><option value="Troy">Troy</option><option value="Birmingham">Birmingham</option><option value="Berkley">Berkley</option><option value="Clawson">Clawson</option>
+                <option value="Royal Oak">Royal Oak</option><option value="Troy">Troy</option><option value="Birmingham">Birmingham</option><option value="Berkley">Berkley</option><option value="Clawson">Clawson</option><option value="Southfield">Southfield</option><option value="Oak Park">Oak Park</option><option value="Madison Heights">Madison Heights</option><option value="Ferndale">Ferndale</option>
                 <option value="Other Oakland County">Other Oakland County</option>
             </select>
         </div>
@@ -410,12 +517,12 @@
             <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Stop using water. Keep people and pets out of the flooded area. Do not snake a sewage backup with a household tool, and do not wade in if the water has reached outlets, the panel, or the furnace. Then call (248) 825-8312 and say your city and whether a drain backed up.</div>
         </details><details class="group border-b border-stone-200">
             <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
-                <span>Which Oakland County cities have their own sewer pages?</span>
+                <span>Which Oakland County cities have their own sewer and water damage pages?</span>
                 <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
                     <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Royal Oak, Troy, Birmingham, Berkley, and Clawson. Berkley&#x27;s sewer is a combined gravity pipe. Troy discharges through three districts. Birmingham&#x27;s system is gravity and the city owns no pump stations. Open the city where the house stands.</div>
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Royal Oak, Troy, Birmingham, Berkley, Clawson, Southfield, Oak Park, Madison Heights, and Ferndale. Each city page covers local housing stock, drainage districts, and water or sewage cleanup steps.</div>
         </details><details class="group border-b border-stone-200">
             <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>What is the George W. Kuhn district?</span>
@@ -453,7 +560,7 @@
                 </nav>
                 <nav aria-label="Footer service areas">
                     <p class="text-white font-outfit font-bold text-base mb-3.5">Service areas</p>
-                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li></ul>
+                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li><li><a href="/southfield" class="text-slate-300 hover:text-white transition-colors">Southfield</a></li><li><a href="/oak-park" class="text-slate-300 hover:text-white transition-colors">Oak Park</a></li><li><a href="/madison-heights" class="text-slate-300 hover:text-white transition-colors">Madison Heights</a></li><li><a href="/ferndale" class="text-slate-300 hover:text-white transition-colors">Ferndale</a></li></ul>
                 </nav>
                 <nav aria-label="Footer homeowner resources">
                     <p class="text-white font-outfit font-bold text-base mb-3.5">Homeowner resources</p>

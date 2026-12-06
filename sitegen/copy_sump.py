@@ -344,11 +344,11 @@ FAQS = {
 }
 
 HERO = {
-    "royal-oak": "Sump pump overflowing or stopped working in Royal Oak, MI? Our certified emergency response team provides 24/7 sump pump repair, replacement, and basement water removal, arriving on-site in 30–45 minutes.",
-    "troy": "Has your sump pump failed under your finished Troy lower level? Our emergency crews provide 24/7 sump pump repair, emergency pump replacement, and basement flood pumping across Troy, MI in 30–45 minutes.",
-    "birmingham": "Dealing with a failed sump pump in Birmingham, MI? Our emergency crews arrive within 30–45 minutes with submersible pumps, check valves, and battery backup systems to stop basement flooding immediately.",
-    "berkley": "Is your Berkley basement sump pump stuck, humming, or overflowing? Our local emergency technicians arrive in 30–45 minutes to diagnose switch failures, replace burnt motors, and pump out standing water.",
-    "clawson": "Need emergency sump pump repair in Clawson, MI? When tight mechanical basements flood from a dead crock pump, our crews arrive in 30–45 minutes to replace the unit and pump out standing water fast.",
+    "royal-oak": "When a Royal Oak sump pit stops discharging during a storm, water rises onto the basement slab fast. Call for local sump pump repair, replacement, and standing water removal if the floor is already wet.",
+    "troy": "A stuck float switch or burned-out motor under a finished Troy lower level can soak carpet within an hour. Reach a local crew for sump pump repair, backup installation, and water extraction.",
+    "birmingham": "Older Birmingham sump crocks and check valves often fail during heavy rain or power flickers. Call a local technician to replace the pump, add battery backup protection, and clear any overflow.",
+    "berkley": "If your Berkley sump pump is humming, stuck, or overflowing in a short basement, call for local pump repair and water removal before moisture climbs into the joists above.",
+    "clawson": "A dead sump pump in a compact Clawson utility room puts water right beside the furnace. Reach a local crew for pump replacement and fast crock overflow cleanup.",
 }
 
 ALT = {

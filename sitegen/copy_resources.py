@@ -580,7 +580,7 @@ def checklist_article():
     return "\n".join([
         print_button(),
         callout(
-            "🚨 Need Emergency Water Removal Right Now?",
+            "Need Emergency Water Removal Right Now?",
             p(
                 f"If water or sewage is actively entering your basement, call " + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY) + " "
                 "for immediate 24/7 dispatched water extraction and structural drying. Municipal numbers listed below are strictly "

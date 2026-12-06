@@ -425,11 +425,11 @@ FAQS = {
 }
 
 HERO = {
-    "royal-oak": "Emergency sewage backup in Royal Oak? Our certified cleanup crews arrive in 30–45 minutes. We extract raw sewage from floor drains, apply hospital-grade antimicrobial wash, and provide complete direct insurance billing.",
-    "troy": "Facing a drain backup? Our emergency crews provide 24/7 sewer backup cleanup and sewage cleanup in Troy, MI, arriving on-site in 30–45 minutes. Certified biohazard response teams extract raw sewage, eliminate bacteria and odors, and provide direct insurance billing.",
-    "birmingham": "Dealing with a sewage backup in Birmingham? Our emergency response team arrives in 30–45 minutes for rapid sewage cleanup and sewer backup service. We extract wastewater, sanitize plaster and foundations, and bill your insurance directly.",
-    "berkley": "Sewer line backing up in Berkley? Dispatched emergency crews arrive in 30–45 minutes for sewage cleanup and drain backup extraction. We pump combined-sewer overflow, decontaminate bungalow basements, and bill insurance directly.",
-    "clawson": "Sewage overflowing your Clawson basement drain? Our emergency cleanup specialists arrive within 30–45 minutes. We pump out contaminated water, sanitize mechanical rooms, and manage direct insurance billing from start to finish.",
+    "royal-oak": "Wastewater coming up a Royal Oak floor drain or laundry tub is contaminated sewage, not rainwater. Call a local cleanup crew for contained biohazard removal, disinfection, and written scope.",
+    "troy": "A sanitary backup in a finished Troy lower level ruins carpet pad and baseboards on contact. Reach a local crew equipped for raw sewage removal, odor control, and insurance claim documentation.",
+    "birmingham": "Sewer backups in older Birmingham homes quickly wick into plaster walls and original trim near the drain. Connect with a local biohazard crew that contains the stairs and removes contaminated materials safely.",
+    "berkley": "Berkley's combined gravity sewer can force wastewater up basement floor drains during heavy storms. Call a local crew experienced with tight bungalow stairs for safe sewage cleanup and sanitizing.",
+    "clawson": "When a floor drain backs up inside a compact Clawson basement, sewage sits right next to the furnace and laundry hookups. Reach a local cleanup crew for contained extraction and disinfection.",
 }
 
 ALT = {

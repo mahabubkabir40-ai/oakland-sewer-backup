@@ -381,11 +381,11 @@ FAQS = {
 }
 
 HERO = {
-    "royal-oak": "Is your Royal Oak basement flooding? Our emergency crews arrive in 30–45 minutes with high-volume pumps to provide rapid flooded basement cleanup and water removal. We extract standing water, pull ruined carpet, and bill insurance directly.",
-    "troy": "Standing water in your lower level? Our emergency crews provide fast flooded basement cleanup and water removal in Troy, MI, arriving on-site in 30–45 minutes. Whether your split-level flooded from heavy rainfall or a failed pump, Troy's dedicated basement flood clean up team extracts water, removes wet carpet, and dries walls fast.",
-    "birmingham": "Dealing with flooded basements in Birmingham? Our emergency response team arrives in 30–45 minutes with high-volume truck-mounted extractors. Whether stormwater overflowed your window wells or a drain backed up, we provide rapid basement flood repair and water pumping tailored to protect Birmingham homes.",
-    "berkley": "Dealing with a flooded basement in Berkley? Our local pumping crews arrive in 30–45 minutes. We remove standing water, protect original hardwood floors above, and provide direct insurance billing.",
-    "clawson": "Flooded basement in Clawson? Our emergency water removal crews arrive in 30–45 minutes. We pump out standing floodwater near mechanical equipment, dry foundation framing, and handle direct insurance billing.",
+    "royal-oak": "Standing storm water in a Royal Oak basement from an overflowing window well or backed-up stairwell drain needs fast pumping before it soaks storage and lower framing. Call for local basement water removal.",
+    "troy": "Heavy rain or a failed sump pit can flood a finished Troy split-level in minutes. Reach a local crew to pump standing basement water, pull soaked carpet pad, and get the floor cleared quickly.",
+    "birmingham": "When storm runoff pushes through Birmingham window wells or foundation walls, high-volume basement pumping gets standing water off the slab before it wicks into older plaster and lower-level finishes.",
+    "berkley": "Standing floodwater in a low-ceiling Berkley basement threatens the joists and oak floors right above the stairs. Connect with a local pumping crew that protects the landing while clearing the water.",
+    "clawson": "In a one-room Clawson basement, storm seepage or a sump overflow puts standing water right beside the furnace and water heater. Call for fast basement pumping tailored to compact driveways.",
 }
 
 ALT = {

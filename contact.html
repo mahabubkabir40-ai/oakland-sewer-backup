@@ -92,17 +92,112 @@
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "Organization",
+      "@type": [
+        "HomeAndConstructionBusiness",
+        "EmergencyService"
+      ],
       "@id": "https://oaklandsewerpros.com/#organization",
       "name": "Oakland Sewer Pros",
       "url": "https://oaklandsewerpros.com/",
       "telephone": "+12488258312",
-      "description": "Oakland Sewer Pros helps Oakland County, Michigan homeowners reach a local cleanup crew for sewer backup cleanup, sewage extraction, flooded basement cleanup, water damage restoration, sump pump repair, and basement sanitization after a flood or sewage backup.",
+      "priceRange": "$$",
+      "description": "Oakland Sewer Pros connects Oakland County, Michigan homeowners with local 24/7 emergency crews for water damage restoration, frozen and burst pipe drying, flooded basement pumping, sewer backup cleanup, sewage extraction, sump pump repair, and basement sanitization.",
       "logo": "https://oaklandsewerpros.com/apple-touch-icon.png",
-      "areaServed": {
-        "@type": "AdministrativeArea",
-        "name": "Oakland County, Michigan"
-      }
+      "image": "https://oaklandsewerpros.com/apple-touch-icon.png",
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday",
+            "Saturday",
+            "Sunday"
+          ],
+          "opens": "00:00",
+          "closes": "23:59"
+        }
+      ],
+      "areaServed": [
+        {
+          "@type": "AdministrativeArea",
+          "name": "Oakland County, Michigan"
+        },
+        {
+          "@type": "City",
+          "name": "Royal Oak",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Troy",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Birmingham",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Berkley",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Clawson",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Southfield",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Oak Park",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Madison Heights",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        },
+        {
+          "@type": "City",
+          "name": "Ferndale",
+          "containedInPlace": {
+            "@type": "State",
+            "name": "Michigan"
+          }
+        }
+      ]
     },
     {
       "@type": "WebSite",
@@ -208,7 +303,7 @@
                 <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
             <div class="nav-dropdown absolute left-0 mt-1.5 w-48 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50">
-                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a><a href="/southfield" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Southfield</a><a href="/oak-park" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Oak Park</a><a href="/madison-heights" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Madison Heights</a><a href="/ferndale" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Ferndale</a>
             </div>
         </div>
         <a href="/about" class="text-slate-200 hover:text-white transition-colors">About</a>
@@ -221,7 +316,7 @@
             <p class="px-4 pt-2 pb-1 text-sm font-outfit font-bold text-ink-900">Services</p>
             <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Basement Sanitization</a>
             <p class="px-4 pt-3 pb-1 text-sm font-outfit font-bold text-ink-900 border-t border-stone-200 mt-1">Service areas</p>
-            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a><a href="/southfield" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Southfield</a><a href="/oak-park" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Oak Park</a><a href="/madison-heights" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Madison Heights</a><a href="/ferndale" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Ferndale</a>
             <div class="border-t border-stone-200 mt-1 pt-1">
                 <a href="/about" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">About</a>
                 <a href="/contact" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Contact</a>
@@ -275,7 +370,7 @@
             <label for="contact-location" class="block text-sm font-semibold text-ink-900 mb-1.5">City</label>
             <select id="contact-location" name="location" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
                 <option value="">Select a city</option>
-                <option value="Royal Oak">Royal Oak</option><option value="Troy">Troy</option><option value="Birmingham">Birmingham</option><option value="Berkley">Berkley</option><option value="Clawson">Clawson</option>
+                <option value="Royal Oak">Royal Oak</option><option value="Troy">Troy</option><option value="Birmingham">Birmingham</option><option value="Berkley">Berkley</option><option value="Clawson">Clawson</option><option value="Southfield">Southfield</option><option value="Oak Park">Oak Park</option><option value="Madison Heights">Madison Heights</option><option value="Ferndale">Ferndale</option>
                 <option value="Other Oakland County">Other Oakland County</option>
             </select>
         </div>
@@ -368,7 +463,7 @@
                 </nav>
                 <nav aria-label="Footer service areas">
                     <p class="text-white font-outfit font-bold text-base mb-3.5">Service areas</p>
-                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li></ul>
+                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li><li><a href="/southfield" class="text-slate-300 hover:text-white transition-colors">Southfield</a></li><li><a href="/oak-park" class="text-slate-300 hover:text-white transition-colors">Oak Park</a></li><li><a href="/madison-heights" class="text-slate-300 hover:text-white transition-colors">Madison Heights</a></li><li><a href="/ferndale" class="text-slate-300 hover:text-white transition-colors">Ferndale</a></li></ul>
                 </nav>
                 <nav aria-label="Footer homeowner resources">
                     <p class="text-white font-outfit font-bold text-base mb-3.5">Homeowner resources</p>

@@ -28,6 +28,18 @@ CITIES = [
     ("clawson", "Clawson"),
 ]
 
+EXPANSION_CITIES = [
+    ("southfield", "Southfield"),
+    ("oak-park", "Oak Park"),
+    ("madison-heights", "Madison Heights"),
+    ("ferndale", "Ferndale"),
+]
+
+ALL_CITIES = CITIES + EXPANSION_CITIES
+
+EXPANSION_SERVICES = ("water-damage-restoration", "flooded-basement", "sewer-cleanup")
+_EXPANSION_CITY_SLUGS = {slug for slug, _name in EXPANSION_CITIES}
+
 # slug suffix -> nav label, image stem, width, height
 CITY_SERVICES = [
     ("sewer-cleanup", "Sewer Backup Cleanup", "sewer-cleanup", 600, 600),
@@ -203,10 +215,22 @@ def phone_link(label=None, css="text-emergency-600 hover:text-emergency-700 font
 
 
 def city_name(slug):
-    for s, name in CITIES:
+    for s, name in ALL_CITIES:
         if s == slug:
             return name
     raise KeyError(slug)
+
+
+def services_for_city(city_slug):
+    if city_slug in _EXPANSION_CITY_SLUGS:
+        return [row for row in CITY_SERVICES if row[0] in EXPANSION_SERVICES]
+    return list(CITY_SERVICES)
+
+
+def cities_for_service(service_slug):
+    if service_slug in EXPANSION_SERVICES:
+        return list(ALL_CITIES)
+    return list(CITIES)
 
 
 def city_service_href(city_slug, service_slug):
@@ -215,7 +239,7 @@ def city_service_href(city_slug, service_slug):
 
 def nearby_links(service_slug, label, current_city):
     parts = []
-    for slug, name in CITIES:
+    for slug, name in cities_for_service(service_slug):
         if slug == current_city:
             continue
         href = city_service_href(slug, service_slug)
@@ -264,23 +288,62 @@ def breadcrumbs(crumbs):
 
 
 def organization_graph():
+    served_cities = [
+        "Royal Oak",
+        "Troy",
+        "Birmingham",
+        "Berkley",
+        "Clawson",
+        "Southfield",
+        "Oak Park",
+        "Madison Heights",
+        "Ferndale",
+    ]
     return [
         {
-            "@type": "Organization",
+            "@type": ["HomeAndConstructionBusiness", "EmergencyService"],
             "@id": f"{DOMAIN}/#organization",
             "name": BRAND,
             "url": f"{DOMAIN}/",
             "telephone": PHONE_E164,
+            "priceRange": "$$",
             "description": (
-                f"{BRAND} helps Oakland County, Michigan homeowners reach a local cleanup crew for sewer "
-                "backup cleanup, sewage extraction, flooded basement cleanup, water damage restoration, "
-                "sump pump repair, and basement sanitization after a flood or sewage backup."
+                f"{BRAND} connects Oakland County, Michigan homeowners with local 24/7 emergency crews for "
+                "water damage restoration, frozen and burst pipe drying, flooded basement pumping, "
+                "sewer backup cleanup, sewage extraction, sump pump repair, and basement sanitization."
             ),
             "logo": f"{DOMAIN}/apple-touch-icon.png",
-            "areaServed": {
-                "@type": "AdministrativeArea",
-                "name": "Oakland County, Michigan",
-            },
+            "image": f"{DOMAIN}/apple-touch-icon.png",
+            "openingHoursSpecification": [
+                {
+                    "@type": "OpeningHoursSpecification",
+                    "dayOfWeek": [
+                        "Monday",
+                        "Tuesday",
+                        "Wednesday",
+                        "Thursday",
+                        "Friday",
+                        "Saturday",
+                        "Sunday",
+                    ],
+                    "opens": "00:00",
+                    "closes": "23:59",
+                }
+            ],
+            "areaServed": [
+                {
+                    "@type": "AdministrativeArea",
+                    "name": "Oakland County, Michigan",
+                },
+                *[
+                    {
+                        "@type": "City",
+                        "name": city,
+                        "containedInPlace": {"@type": "State", "name": "Michigan"},
+                    }
+                    for city in served_cities
+                ],
+            ],
         },
         {
             "@type": "WebSite",
@@ -425,7 +488,7 @@ def sidebar(city_slug, active_slug):
     # Only the Troy sewer page drops repeated "in Troy" labels. Other pages stay as they are.
     shorten = city_slug == "troy" and active_slug == "sewer-cleanup"
     links = []
-    for slug, label, _stem, _w, _h in CITY_SERVICES:
+    for slug, label, _stem, _w, _h in services_for_city(city_slug):
         href = city_service_href(city_slug, slug)
         current = slug == active_slug
         text = f"{esc(label)} in {esc(name)}" if not shorten or slug == "sewer-cleanup" else esc(label)
@@ -457,7 +520,7 @@ def nearby_section(service_slug, label, current_city):
             f"Open the city where the house stands. The details there match that place, not {esc(name)}."
         )
     else:
-        others = [slug for slug, _city in CITIES if slug != current_city]
+        others = [slug for slug, _city in cities_for_service(service_slug) if slug != current_city]
         links = [a(city_service_href(slug, service_slug), f"{label[:1].lower() + label[1:]} in {city_name(slug)}") for slug in others]
         joined = ", ".join(links[:-1]) + " or " + links[-1]
         sentence = f"Same problem, different city? See {joined}."
@@ -474,7 +537,7 @@ def _menu_links():
     )
     city_links = "".join(
         f'<a href="/{slug}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(name)}</a>'
-        for slug, name in CITIES
+        for slug, name in ALL_CITIES
     )
     mobile_services = "".join(
         f'<a href="{href}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(label)}</a>'
@@ -482,7 +545,7 @@ def _menu_links():
     )
     mobile_cities = "".join(
         f'<a href="/{slug}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(name)}</a>'
-        for slug, name in CITIES
+        for slug, name in ALL_CITIES
     )
     desktop = f"""<nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
         <div class="relative group py-2">
@@ -553,7 +616,7 @@ def footer():
     )
     cities = "".join(
         f'<li><a href="/{slug}" class="text-slate-300 hover:text-white transition-colors">{esc(name)}</a></li>'
-        for slug, name in CITIES
+        for slug, name in ALL_CITIES
     )
     resources = "".join(
         f'<li><a href="{href}" class="text-slate-300 hover:text-white transition-colors">{esc(label)}</a></li>'
@@ -619,7 +682,7 @@ def form_fields(include_email=False, include_priority=False, id_prefix="lead"):
             </div>
         </fieldset>"""
     options = "".join(
-        f'<option value="{esc(name)}">{esc(name)}</option>' for _slug, name in CITIES
+        f'<option value="{esc(name)}">{esc(name)}</option>' for _slug, name in ALL_CITIES
     )
     return f"""<form method="post" action="/thank-you" class="space-y-4" onsubmit="event.preventDefault(); window.location.assign('/thank-you');">
         <div>

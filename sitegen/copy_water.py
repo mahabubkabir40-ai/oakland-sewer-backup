@@ -88,6 +88,15 @@ def royal_oak():
                 "That you want a written scope and proof of license and insurance before work starts.",
             ]),
         ),
+        h2("Frozen and burst pipe water damage in Royal Oak winters"),
+        p(
+            "Sub-zero Michigan cold snaps frequently split copper and PEX lines along exterior foundation walls, "
+            "uninsulated crawlspaces, and older garage-adjacent walls in Royal Oak. Once a frozen line thaws, "
+            "pressurized clean water can saturate ceilings, subfloors, and hardwood before you notice the leak. "
+            "Shut off the main valve, turn off power to wet rooms if safe, and call "
+            + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY)
+            + " for thermal moisture mapping and structural drying before mold sets in."
+        ),
         p("The Royal Oak map of these services is " + a("/royal-oak", "the city page") + "."),
         nearby_section("water-damage-restoration", "Water damage restoration", "royal-oak"),
     ])
@@ -184,6 +193,14 @@ def troy():
             + " connects you with a local company that does this work. Ask them what they will remove, "
             "how they will measure drying, and what the visit costs before they start."
         ),
+        h2("Frozen and burst pipe water damage in Troy homes"),
+        p(
+            "In Troy split-levels and colonials, supply lines running above attached garages, along north-facing "
+            "exterior walls, or through bonus-room soffits are prime targets during Michigan Arctic blasts. "
+            "A burst pipe can send gallons through drywall ceilings and down into finished lower levels within minutes. "
+            "Rapid moisture detection, targeted drywall opening, and commercial dehumidification keep framing and "
+            "hardwood floors from warping—call " + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY) + " for immediate winter mitigation."
+        ),
         nearby_section("water-damage-restoration", "Water damage restoration", "troy"),
     ])
 
@@ -271,6 +288,14 @@ def birmingham():
             "line is the record. The city index is "
             + a("/birmingham", "Birmingham services")
             + "."
+        ),
+        h2("Winter frozen and burst pipe mitigation in Birmingham"),
+        p(
+            "Older Birmingham residences with uninsulated brick cavities, bay-window bump-outs, and original plaster "
+            "walls face elevated burst-pipe risk when January temperatures drop below zero. Pressurized pipe breaks "
+            "above a first-floor ceiling or behind millwork require controlled cavity drying and infrared moisture "
+            "tracking rather than aggressive demolition. Call " + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY)
+            + " as soon as the main shutoff is closed so structural drying starts immediately."
         ),
         nearby_section("water-damage-restoration", "Water damage restoration", "birmingham"),
     ])
@@ -361,6 +386,14 @@ def berkley():
             + a("/berkley", "the city overview")
             + "."
         ),
+        h2("Frozen pipe and winter leak drying in Berkley"),
+        p(
+            "Berkley bungalows often have exterior sillcocks, laundry supply lines, and basement rim-joist plumbing "
+            "exposed to freezing drafts. When a frozen pipe splits during a thaw, water quickly tracks across basement "
+            "joists and wicks upward into original first-floor oak flooring. Fast extraction and directional airflow "
+            "under the subfloor prevent cupping and hidden mold—call " + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY)
+            + " once the water supply is shut off."
+        ),
         nearby_section("water-damage-restoration", "Water damage restoration", "berkley"),
     ])
 
@@ -450,6 +483,14 @@ def clawson():
             + a("/clawson", "Clawson services")
             + "."
         ),
+        h2("Frozen and burst pipe water damage in Clawson"),
+        p(
+            "In compact Clawson homes, perimeter water lines along uninsulated block walls and exterior hose bibbs "
+            "can freeze during overnight Michigan cold snaps and burst as temperatures rise. Because the furnace and "
+            "water heater usually share the same basement room, a burst supply line needs immediate shutoff, moisture "
+            "assessment, and dehumidification to protect framing and mechanicals. Call "
+            + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY) + " for rapid structural drying."
+        ),
         nearby_section("water-damage-restoration", "Water damage restoration", "clawson"),
     ])
 
@@ -501,11 +542,11 @@ FAQS = {
 }
 
 HERO = {
-    "royal-oak": "Looking for a reputable water damage company in Royal Oak, MI? Our certified emergency response team provides 24/7 water damage restoration and cleanup, arriving on-site in 30–45 minutes. From basement water extraction to complete structural drying and direct insurance billing, we restore your home quickly.",
-    "troy": "When you need an emergency water damage company in Troy, MI, our local restoration and repair team arrives within 30–45 minutes. From rapid water extraction to complete structural drying of finished lower levels, we handle every stage of basement flood repair and bill your insurance directly.",
-    "birmingham": "For 24/7 emergency restoration services and water damage restoration in Birmingham, MI, our certified crews arrive within 30–45 minutes. We specialize in structural drying and water damage repair for Birmingham's historic and luxury homes, protecting vintage plaster, custom millwork, and hardwood with direct insurance billing.",
-    "berkley": "Need fast water damage restoration in Berkley, MI? Our certified emergency response team arrives in 30–45 minutes. We extract basement water, dry joists under hardwood floors, and provide complete direct insurance billing.",
-    "clawson": "Searching for trusted water restoration services in Clawson, MI? Our emergency water damage restoration crews arrive in 30–45 minutes with high-capacity extraction and drying equipment, backed by direct insurance billing.",
+    "royal-oak": "Burst pipe, ceiling leak, or soaked subfloor in Royal Oak? Reach a local water damage restoration crew for thermal moisture mapping, drywall and hardwood drying, and clear insurance documentation.",
+    "troy": "From frozen supply lines above a garage to soaked finished lower levels in Troy, local restoration technicians handle structural drying, wet drywall removal, and moisture verification with direct insurance billing.",
+    "birmingham": "Water inside plaster walls, custom trim, or hardwood floors in Birmingham calls for careful moisture tracking and controlled structural drying—not guesswork. Call for local burst-pipe and leak mitigation.",
+    "berkley": "When a burst pipe or laundry leak saturates a low Berkley basement, moisture moves fast into the joists beneath original hardwood floors. Connect with a local crew for targeted structural drying.",
+    "clawson": "A burst winter pipe or leaking water heater in a compact Clawson home puts framing and mechanicals at risk right away. Call for local water damage drying, moisture checks, and upfront written scope.",
 }
 
 ALT = {

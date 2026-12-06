@@ -130,9 +130,14 @@ def water_hub():
             "use when finishes also have to be replaced. For either, call "
             + phone_link() + "."
         ),
-        h2("Oakland County's Trusted Emergency Water Damage Restoration Company"),
+        h2("Frozen and burst pipe water damage in Oakland County winters"),
         p(
-            "Searching for a licensed water damage restoration company in Oakland County? Fast mitigation prevents long-term foundation deterioration and toxic mold proliferation. Our certified drying specialists arrive in 30–45 minutes with heavy-duty water extractors, commercial air movers, and moisture detection sensors to dry your property from ceiling joists to foundation footings."
+            "Michigan winter cold snaps regularly split copper and PEX lines along exterior foundation walls, "
+            "above attached garages, and inside uninsulated rim joists across Oakland County. Pressurized clean water "
+            "from a burst supply line can soak drywall ceilings, insulation, and hardwood flooring within minutes—"
+            "a very different scope from storm runoff in a basement. Shut off the main water valve and call "
+            + phone_link()
+            + " for infrared moisture mapping, controlled cavity drying, and commercial dehumidification."
         ),
         h3("Scope the crew should put in writing"),
         p(
@@ -188,14 +193,22 @@ def water_hub():
             a("/birmingham-water-damage-restoration", "Water damage restoration in Birmingham"),
             a("/berkley-water-damage-restoration", "Water damage restoration in Berkley"),
             a("/clawson-water-damage-restoration", "Water damage restoration in Clawson"),
+            a("/southfield-water-damage-restoration", "Water damage restoration in Southfield"),
+            a("/oak-park-water-damage-restoration", "Water damage restoration in Oak Park"),
+            a("/madison-heights-water-damage-restoration", "Water damage restoration in Madison Heights"),
+            a("/ferndale-water-damage-restoration", "Water damage restoration in Ferndale"),
         ]),
         p(
-            "Each city overview lists its sewer numbers: "
+            "City overviews: "
             + a("/royal-oak", "Royal Oak") + ", "
             + a("/troy", "Troy") + ", "
             + a("/birmingham", "Birmingham") + ", "
             + a("/berkley", "Berkley") + ", "
-            + a("/clawson", "Clawson") + "."
+            + a("/clawson", "Clawson") + ", "
+            + a("/southfield", "Southfield") + ", "
+            + a("/oak-park", "Oak Park") + ", "
+            + a("/madison-heights", "Madison Heights") + ", and "
+            + a("/ferndale", "Ferndale") + "."
         ),
     ])
 
@@ -286,6 +299,13 @@ def sewer_hub():
             + "Start with "
             + a("/clawson-sewer-cleanup", "sewage cleanup in Clawson, MI")
             + ", or the " + a("/clawson", "Clawson overview") + "."
+        ),
+        p(
+            "Additional Oakland County cities covered for 24/7 sewer backup cleanup: "
+            + a("/southfield-sewer-cleanup", "Southfield") + ", "
+            + a("/oak-park-sewer-cleanup", "Oak Park") + ", "
+            + a("/madison-heights-sewer-cleanup", "Madison Heights") + ", and "
+            + a("/ferndale-sewer-cleanup", "Ferndale") + "."
         ),
         sources([
             (GWK_PDF, "Oakland County WRC letter in the Birmingham City Manager report (GWK district, December 2022)"),
@@ -414,10 +434,16 @@ def flood_hub():
             "Basement water removal in Michigan starts with a pump or truck-mounted extractor, then wet "
             "carpet, pad, and lower drywall come out if they held water too long. Basement flooding cleanup "
             "is the rest of it: cleaning the floor, drying the walls, and checking the sump before the next "
-            "rain. The " + a("/troy-flooded-basement", "Troy")
-            + ", " + a("/royal-oak-flooded-basement", "Royal Oak")
-            + ", and " + a("/birmingham-flooded-basement", "Birmingham")
-            + " flooded basement pages cover the house types in each city."
+            "rain. City flooded basement pages cover local house types across "
+            + a("/troy-flooded-basement", "Troy") + ", "
+            + a("/royal-oak-flooded-basement", "Royal Oak") + ", "
+            + a("/birmingham-flooded-basement", "Birmingham") + ", "
+            + a("/berkley-flooded-basement", "Berkley") + ", "
+            + a("/clawson-flooded-basement", "Clawson") + ", "
+            + a("/southfield-flooded-basement", "Southfield") + ", "
+            + a("/oak-park-flooded-basement", "Oak Park") + ", "
+            + a("/madison-heights-flooded-basement", "Madison Heights") + ", and "
+            + a("/ferndale-flooded-basement", "Ferndale") + "."
         ),
         h3("Power, and the pump that quit because the power quit"),
         p(

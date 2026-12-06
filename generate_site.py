@@ -21,6 +21,12 @@ from sitegen.copy_core import (
     privacy_article,
     terms_article,
 )
+from sitegen.copy_expansion import (
+    CITY_OVERVIEWS as EXPANSION_OVERVIEWS,
+    EXPANSION_CITIES,
+    EXPANSION_SERVICES,
+    SERVICE_PAGES as EXPANSION_SERVICE_PAGES,
+)
 from sitegen.copy_flood import ALT as FLOOD_ALT
 from sitegen.copy_flood import ARTICLES as FLOOD_ARTICLES
 from sitegen.copy_flood import DESCRIPTIONS as FLOOD_DESC
@@ -70,6 +76,7 @@ from sitegen.copy_water import HERO as WATER_HERO
 from sitegen.page_images import images_for
 from sitegen.responsive_images import ensure_variants
 from sitegen.render import (
+    ALL_CITIES,
     CITIES,
     CITY_SERVICES,
     RESOURCE_LINKS,
@@ -87,6 +94,7 @@ from sitegen.render import (
     render_document,
     require_meta,
     service_body,
+    services_for_city,
     spread_article,
     trust_row,
     ul,
@@ -506,9 +514,9 @@ def prose_body(h1, lead, article, faqs=None, faq_heading="Questions", images=Non
 
 def city_directory():
     cards = []
-    for slug, name in CITIES:
+    for slug, name in ALL_CITIES:
         links = [f'<li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/{slug}">{esc(name)} overview</a></li>']
-        for service_slug, label, _stem, _w, _h in CITY_SERVICES:
+        for service_slug, label, _stem, _w, _h in services_for_city(slug):
             links.append(
                 f'<li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/{slug}-{service_slug}">{esc(label)}</a></li>'
             )
@@ -529,8 +537,8 @@ def home_body():
             "Stop using water. Keep people and pets out of the flooded area. Do not snake a sewage backup with a household tool, and do not wade in if the water has reached outlets, the panel, or the furnace. Then call (248) 825-8312 and say your city and whether a drain backed up.",
         ),
         (
-            "Which Oakland County cities have their own sewer pages?",
-            "Royal Oak, Troy, Birmingham, Berkley, and Clawson. Berkley's sewer is a combined gravity pipe. Troy discharges through three districts. Birmingham's system is gravity and the city owns no pump stations. Open the city where the house stands.",
+            "Which Oakland County cities have their own sewer and water damage pages?",
+            "Royal Oak, Troy, Birmingham, Berkley, Clawson, Southfield, Oak Park, Madison Heights, and Ferndale. Each city page covers local housing stock, drainage districts, and water or sewage cleanup steps.",
         ),
         (
             "What is the George W. Kuhn district?",
@@ -663,7 +671,7 @@ def home_body():
             </div>
             <div class="max-w-5xl">
                 <h1 class="text-[1.75rem] sm:text-[2.5rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">24/7 Emergency Sewer Backup &amp; Sewage Cleanup in Oakland County, MI</h1>
-                <p class="text-base text-slate-200 mt-4 md:mt-5 leading-[1.62] max-w-[65ch]">24/7 Live Emergency Dispatch: Average arrival time of 30–45 minutes across Oakland County. Dispatched certified response teams arrive equipped with commercial truck-mounted extraction units, industrial dehumidifiers, and thermal moisture sensors to stop damage fast. We provide direct insurance billing to all major carriers to minimize your out-of-pocket costs.</p>
+                <p class="text-base text-slate-200 mt-4 md:mt-5 leading-[1.62] max-w-[65ch]">Call one local number to reach a 24/7 Oakland County cleanup and restoration crew for sewer backups, burst winter pipes, flooded basements, and structural drying. Crews arrive with truck-mounted extractors, moisture meters, and written scope for your insurance carrier.</p>
                 <p class="text-sm text-slate-300 mt-3.5 leading-relaxed max-w-[65ch]">County pages: <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/sewer-backup-cleanup">sewage cleanup and sewer backup in Oakland County</a>, <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/flooded-basement-cleanup">basement flood cleanup in Oakland County</a>, and <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/water-damage-restoration">water damage restoration</a>. If a drain backed up, that is sewage, not a rain flood.</p>
                 <div class="mt-5 md:mt-7">{call_button()}</div>
             </div>
@@ -815,14 +823,55 @@ def main():
             priority="0.8",
         )
 
+    # 4-city expansion: Southfield, Oak Park, Madison Heights, Ferndale (16 pages)
+    for city_slug, city in EXPANSION_CITIES:
+        for service_slug in EXPANSION_SERVICES:
+            spec = EXPANSION_SERVICE_PAGES[(city_slug, service_slug)]
+            priority = "0.9" if service_slug in ("water-damage-restoration", "sewer-cleanup") else "0.8"
+            emit_city_service(
+                city_slug,
+                service_slug,
+                spec["title"],
+                spec["h1"],
+                spec["desc"],
+                spec["hero"],
+                spec["article"](),
+                spec["faqs"],
+                spec["alt"],
+                priority,
+            )
+        ov = EXPANSION_OVERVIEWS[city_slug]
+        body = prose_body(
+            esc(ov["city_h1"]),
+            f"<p>{esc(ov['city_hero'])}</p>",
+            ov["city_article"](),
+            faqs=ov["city_faqs"],
+            faq_heading=f"{city} questions",
+            images=images_for(city_slug),
+        )
+        remember(
+            city_slug,
+            ov["city_title"],
+            fill(ov["city_desc"]),
+            body,
+            [("Home", "/"), (city, None)],
+            faqs=ov["city_faqs"],
+            service={
+                "name": f"Water damage and sewer backup cleanup in {city}, Michigan",
+                "description": f"Local 24/7 emergency water damage restoration, flooded basement pumping, and sewer backup cleanup in {city}, Michigan.",
+                "area": city,
+            },
+            priority="0.8",
+        )
+
     hub_pages = [
-        ("services", "24/7 Emergency Sewer & Water Cleanup Services Oakland County", "Call (248) 825-8312 for 24/7 sewer backup, sewage extraction, flooded basement & water damage services in Oakland County, MI. Direct insurance billing.", "Services for Oakland County homeowners", "24/7 emergency response for Oakland County homeowners. Dispatched certified crews arrive in 30–45 minutes for sewer backup cleanup, sewage extraction, flooded basement pumping, and water damage restoration with direct insurance billing.", services_article(), "0.8"),
-        ("water-damage-restoration", "24/7 Water Damage Restoration Oakland County | Rapid Drying", "Call (248) 825-8312 for 24/7 water damage restoration in Oakland County, MI. 30-min dispatch, structural drying, water removal & direct insurance billing.", "24/7 Water Damage Restoration & Structural Drying in Oakland County, MI", "Need emergency water damage restoration in Oakland County, MI? Dispatched certified crews arrive in 30–45 minutes equipped with truck-mounted water extractors and commercial desiccant dehumidifiers. We provide full structural drying, moisture detection, and direct insurance billing across all communities.", water_hub(), "0.9"),
-        ("sewer-backup-cleanup", "24/7 Sewer Backup Cleanup Oakland County | Emergency Response", "Call (248) 825-8312 for 24/7 sewer backup cleanup in Oakland County, MI. Fast emergency sewage extraction, sanitizing, drying & direct insurance billing.", "24/7 Emergency Sewer Backup Cleanup & Sewage Removal in Oakland County, MI", "Dealing with a sewage backup in your basement? Our emergency sewer backup cleanup crews dispatch across Oakland County, MI within 30–45 minutes. We immediately extract contaminated blackwater, apply hospital-grade antimicrobial disinfection, and bill your insurance directly.", sewer_hub(), "0.8"),
-        ("sewage-extraction", "24/7 Sewage Extraction Oakland County MI | Emergency Removal", "Call (248) 825-8312 for 24/7 sewage extraction in Oakland County, MI. Rapid biohazard pump-out, certified water removal & direct insurance billing.", "24/7 Emergency Sewage Extraction & Cleanup in Oakland County, MI", "Raw sewage in your basement? Our certified biohazard response teams deliver 24/7 emergency sewage extraction and cleanup throughout Oakland County, MI, arriving within 30–45 minutes. We immediately pump out blackwater, sanitize contaminated concrete, remove biohazardous debris, and bill your insurance directly.", sewage_hub(), "0.8"),
-        ("flooded-basement-cleanup", "24/7 Flooded Basement Cleanup Oakland County | Water Removal", "Call (248) 825-8312 for 24/7 flooded basement cleanup in Oakland County, MI. 30-min emergency response, standing water removal & direct insurance billing.", "24/7 Basement Flood Cleanup & Water Removal in Oakland County, MI", "When storm runoff or plumbing failures flood your lower level, our emergency basement flood clean up crews dispatch across Oakland County, MI in 30–45 minutes. As Oakland County's trusted basement water damage company, we provide immediate standing water extraction, wet carpet removal, and complete structural drying with direct insurance billing.", flood_hub(), "0.8"),
-        ("sump-pump-repair", "24/7 Sump Pump Repair Oakland County MI | Emergency Replacement", "Call (248) 825-8312 for 24/7 sump pump repair in Oakland County, MI. Rapid 30-min dispatch, emergency pump replacement & basement water removal.", "24/7 Emergency Sump Pump Repair & Replacement in Oakland County, MI", "A failed or overflowing sump pump puts your basement at risk of catastrophic water damage. Our emergency technicians dispatch across Oakland County, MI within 30–45 minutes with commercial submersible pumps, check valves, and battery backup systems to stop rising water fast.", sump_hub(), "0.8"),
-        ("basement-sanitization", "24/7 Basement Sanitization Oakland County MI | Odor Removal", "Call (248) 825-8312 for 24/7 basement sanitization in Oakland County, MI. Professional antimicrobial disinfection, odor removal & sewage cleanup.", "24/7 Basement Sanitization & Antimicrobial Disinfection in Oakland County, MI", "After sewage or storm runoff enters your lower level, toxic bacteria, pathogens, and mold spores linger on structural surfaces. Our certified remediation teams provide 24/7 hospital-grade antimicrobial sanitization, biohazard disinfection, and odor elimination throughout Oakland County, MI.", sanit_hub(), "0.8"),
+        ("services", "24/7 Emergency Sewer & Water Cleanup Services Oakland County", "Call (248) 825-8312 for 24/7 sewer backup, sewage extraction, flooded basement & water damage services in Oakland County, MI. Direct insurance billing.", "Services for Oakland County homeowners", "One phone number connects Oakland County homeowners with local crews for burst-pipe water damage restoration, flooded basement pumping, sewer backup cleanup, sewage extraction, sump pump repair, and sanitization.", services_article(), "0.8"),
+        ("water-damage-restoration", "24/7 Water Damage Restoration Oakland County | Rapid Drying", "Call (248) 825-8312 for 24/7 water damage restoration in Oakland County, MI. 30-min dispatch, structural drying, water removal & direct insurance billing.", "24/7 Water Damage Restoration & Structural Drying in Oakland County, MI", "Burst winter pipe, ceiling leak, or soaked drywall and hardwood? Connect with local Oakland County water damage restoration technicians for infrared moisture mapping, controlled structural drying, and clear insurance documentation.", water_hub(), "0.9"),
+        ("sewer-backup-cleanup", "24/7 Sewer Backup Cleanup Oakland County | Emergency Response", "Call (248) 825-8312 for 24/7 sewer backup cleanup in Oakland County, MI. Fast emergency sewage extraction, sanitizing, drying & direct insurance billing.", "24/7 Emergency Sewer Backup Cleanup & Sewage Removal in Oakland County, MI", "Wastewater backing up through a basement floor drain, toilet, or laundry tub is contaminated Category 3 sewage. Reach a local Oakland County crew for contained biohazard removal, antimicrobial wash, and written scope.", sewer_hub(), "0.8"),
+        ("sewage-extraction", "24/7 Sewage Extraction Oakland County MI | Emergency Removal", "Call (248) 825-8312 for 24/7 sewage extraction in Oakland County, MI. Rapid biohazard pump-out, certified water removal & direct insurance billing.", "24/7 Emergency Sewage Extraction & Cleanup in Oakland County, MI", "Standing raw sewage requires truck-mounted vacuum extraction—never a household shop vac. Call for an Oakland County extraction crew to pump out blackwater, bag ruined pad and drywall, and keep living areas clean.", sewage_hub(), "0.8"),
+        ("flooded-basement-cleanup", "24/7 Flooded Basement Cleanup Oakland County | Water Removal", "Call (248) 825-8312 for 24/7 flooded basement cleanup in Oakland County, MI. 30-min emergency response, standing water removal & direct insurance billing.", "24/7 Basement Flood Cleanup & Water Removal in Oakland County, MI", "When heavy rain, overflowing window wells, or a failed sump pit leaves standing water across your basement floor, reach a local Oakland County pumping crew for rapid extraction and soaked carpet removal.", flood_hub(), "0.8"),
+        ("sump-pump-repair", "24/7 Sump Pump Repair Oakland County MI | Emergency Replacement", "Call (248) 825-8312 for 24/7 sump pump repair in Oakland County, MI. Rapid 30-min dispatch, emergency pump replacement & basement water removal.", "24/7 Emergency Sump Pump Repair & Replacement in Oakland County, MI", "A stuck float switch, failed check valve, or dead sump motor can flood a basement during a storm. Call for local Oakland County pump replacement, battery backup installation, and overflow water removal.", sump_hub(), "0.8"),
+        ("basement-sanitization", "24/7 Basement Sanitization Oakland County MI | Odor Removal", "Call (248) 825-8312 for 24/7 basement sanitization in Oakland County, MI. Professional antimicrobial disinfection, odor removal & sewage cleanup.", "24/7 Basement Sanitization & Antimicrobial Disinfection in Oakland County, MI", "Once standing sewage or dirty floodwater is pumped out, residue and odor still linger in concrete pores and framing. Connect with an Oakland County crew for porous-material removal and antimicrobial disinfection.", sanit_hub(), "0.8"),
     ]
     for path, title, description, h1, lead, article, priority in hub_pages:
         faqs = HUB_FAQS[path]

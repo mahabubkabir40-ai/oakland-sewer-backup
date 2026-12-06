@@ -444,11 +444,11 @@ FAQS = {
 }
 
 HERO = {
-    "royal-oak": "24/7 Emergency Dispatch: Certified sewage extraction technicians arrive in 30–45 minutes in Royal Oak, MI. Truck-mounted vacuum units pump out contaminated sewage fast, backed by complete biohazard disposal and direct insurance billing.",
-    "troy": "24/7 Emergency Dispatch: Rapid 30–45 minute arrival for emergency sewage extraction in Troy, MI. Commercial extraction units pump blackwater from finished lower levels, pull contaminated materials, and bill insurance directly.",
-    "birmingham": "24/7 Emergency Dispatch: Dispatched biohazard sewage extraction teams arrive in 30–45 minutes in Birmingham, MI. We safely extract contaminated sewage, protect historic finishes, and bill insurance carriers directly.",
-    "berkley": "24/7 Emergency Dispatch: Certified sewage extraction crews arrive in 30–45 minutes in Berkley, MI. We pump blackwater from basement floor drains with heavy-duty vacuum systems, backed by direct insurance billing.",
-    "clawson": "24/7 Emergency Dispatch: Emergency sewage extraction response teams arrive in 30–45 minutes in Clawson, MI. We extract standing wastewater from compact residential basements, safely remove biohazards, and bill insurance directly.",
+    "royal-oak": "Standing blackwater on a Royal Oak basement floor calls for a commercial vacuum truck, not a household shop vac. Call for contained sewage extraction and safe disposal of ruined materials.",
+    "troy": "When raw sewage covers a Troy split-level or basement bath, truck-mounted extraction removes contaminated water and soaked pad before pathogens spread upstairs. Call for a local pump-out crew.",
+    "birmingham": "Extracting sewage from a finished Birmingham lower level requires careful hose routing and stair protection so wastewater never crosses upper wood floors. Reach a local extraction crew now.",
+    "berkley": "Steep bungalow stairs and low ceilings make Berkley sewage pump-outs tricky. Connect with a local crew carrying compact commercial extraction gear built for tight residential access.",
+    "clawson": "On Clawson's narrow lots and short driveways, getting blackwater pumped out fast takes the right hose setup. Call a local crew for safe sewage extraction and biohazard haul-away.",
 }
 
 ALT = {
