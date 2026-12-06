@@ -469,7 +469,7 @@ def trust_row():
     cells = [
         ("Direct Insurance Billing", "We document moisture levels, photograph affected materials, and bill your homeowner's insurance directly to minimize out-of-pocket costs."),
         ("30–45 Min Emergency Dispatch", "Dispatched certified local response teams arrive fast with commercial truck-mounted extraction equipment."),
-        ("100% Free On-Site Estimates", "Get upfront written scope and pricing before any water damage or sewage cleanup work begins."),
+        ("Upfront Written Estimates", "Get upfront written scope and pricing before any water damage or sewage cleanup work begins."),
     ]
     inner = []
     for i, (title, text) in enumerate(cells):
