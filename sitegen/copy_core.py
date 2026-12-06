@@ -108,13 +108,15 @@ def contact_article():
         ),
         h3("Cities"),
         p(
-            "Royal Oak, Troy, Birmingham, Berkley, and Clawson are the pages we maintain. Other Oakland "
-            "County addresses may or may not be a fit. The crew decides."
+            "Royal Oak, Troy, Birmingham, Berkley, Clawson, Southfield, Oak Park, Madison Heights, and Ferndale "
+            "are the pages we maintain. Other Oakland County addresses may or may not be a fit. The crew decides."
         ),
         p(
-            "The form only opens a confirmation screen. It does not store your name, phone, or email. "
-            "Submitting it shows a confirmation screen and leaves those details out of the page address. "
-            "Read " + a("/privacy", "the privacy page") + " before you type anything you would not want left only on your own screen."
+            "This site does not use a contact form. Calling "
+            + a(f"tel:{PHONE_TEL}", PHONE_DISPLAY)
+            + " is the direct way to speak with a local cleanup crew. Read "
+            + a("/privacy", "the privacy page")
+            + " for details on how this static site works."
         ),
     ])
 
@@ -155,8 +157,8 @@ ABOUT_FAQS = [
 CONTACT_FAQS = [
     ("What is the working contact if sewage is in the house?", "Call (248) 825-8312 for sewer backup, sewage extraction, flooded basement cleanup, water damage, sump pump trouble, or sanitizing after a backup in Royal Oak, Troy, Birmingham, Berkley, or Clawson."),
     (
-        "Does the form create a work order?",
-        "Submitting the form only opens a confirmation screen. It does not email anyone, does not store your name or phone, and does not add those details to the web address. If you need a person, call.",
+        "Is there an online contact form?",
+        "No. For active water damage, burst pipes, flooded basements, or sewer backups, calling (248) 825-8312 connects you directly with a local cleanup crew without waiting on an email form.",
     ),
     (
         "Which cities can I ask about?",

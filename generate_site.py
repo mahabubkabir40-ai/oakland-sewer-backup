@@ -656,12 +656,10 @@ def home_body():
         </div>
     </section>"""
     form = f"""<section id="contact" class="py-16 md:py-20 bg-stone-50 px-4 border-t border-stone-200">
-        <div class="max-w-2xl mx-auto">
-            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-2">Call first</h2>
-            <p class="text-base text-ink-700 mb-8 max-w-[65ch]">Calling {esc(PHONE_DISPLAY)} is how you reach a crew. This form only opens a confirmation screen.</p>
-            <div class="bg-white border border-stone-200 p-6 sm:p-8 rounded-md">
-                {form_fields(id_prefix="home")}
-            </div>
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Call first</h2>
+            <p class="text-base text-ink-700 leading-[1.68] mb-6 max-w-[65ch]">Calling {esc(PHONE_DISPLAY)} is the fastest way to reach a local Oakland County water damage and sewer cleanup crew 24/7. Tell the dispatcher your city and whether water is coming from a burst pipe, sump pump, or floor drain.</p>
+            <div>{call_button()}</div>
         </div>
     </section>"""
     intro = f"""<section class="bg-navy-900 text-white pt-5 pb-12 md:pt-10 md:pb-16 px-4">
@@ -921,11 +919,11 @@ def main():
     remember(
         "contact",
         "Contact Oakland Sewer Pros | Oakland County MI",
-        "Contact Oakland Sewer Pros for sewage and flooded basement cleanup in Oakland County, MI. Call (248) 825-8312 to reach a local crew; the form is not saved.",
+        "Contact Oakland Sewer Pros for 24/7 water damage, sewage, and flooded basement cleanup in Oakland County, MI. Call (248) 825-8312 for a local crew.",
         prose_body(
             "Contact Oakland Sewer Pros",
-            f"<p>Phone is the real contact. The form does not save what you type.</p>",
-            contact_article() + form_fields(include_email=True, include_priority=True, id_prefix="contact"),
+            f"<p>Call {esc(PHONE_DISPLAY)} directly to reach a local Oakland County cleanup and water restoration crew 24/7.</p>",
+            contact_article(),
             faqs=CONTACT_FAQS,
             images=images_for("contact"),
         ),
