@@ -84,12 +84,6 @@
     </style>
     <link rel="stylesheet" href="/css/main.css">
     <style>
-        .pulse-btn { animation: pulse-danger 2.2s infinite; }
-        @keyframes pulse-danger {
-            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
-            70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-        }
         details summary::-webkit-details-marker { display: none; }
         summary { list-style: none; }
 </style>
@@ -163,7 +157,7 @@
       "name": "Does Troy's sewer district matter after a basement flood?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It can matter for a claim. Troy discharges through three districts: Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Check with the Troy Water Division via the city portal to determine which district serves your address before anyone blames the street. (Source: <a href=\"https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">Troy City Council agenda, November 14, 2022<\/a>)"
+        "text": "It can matter for a claim. Troy discharges through three districts: Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Check with the Troy Water Division via the city portal to determine which district serves your address before anyone blames the street. (Source: <a href=\"https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">Troy City Council agenda, November 14, 2022<\/a>)"
       }
     },
     {
@@ -179,7 +173,7 @@
       "name": "If the Troy lower level smells like a drain, which city office handles that?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Report city sewer main backups to the Troy Water Division or Troy Police dispatch online, and call (248) 825-8312 for immediate private basement flood pumping and water removal. (Source: <a href=\"https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">City of Troy, Legal Claims for Overflows and Backups<\/a>)"
+        "text": "Report city sewer main backups to the Troy Water Division or Troy Police dispatch online, and call (248) 825-8312 for immediate private basement flood pumping and water removal. (Source: <a href=\"https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">City of Troy, Legal Claims for Overflows and Backups<\/a>)"
       }
     },
     {
@@ -187,7 +181,7 @@
       "name": "What should I tell a crew about a flooded Troy basement?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Whether the room is finished with carpet, and whether sewage came up a drain. If the public system is involved, a written claim to the City Attorney&#x27;s Office is due within 45 days of discovery. (Source: <a href=\"https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">City of Troy, Legal Claims for Overflows and Backups<\/a>)"
+        "text": "Whether the room is finished with carpet, and whether sewage came up a drain. If the public system is involved, a written claim to the City Attorney&#x27;s Office is due within 45 days of discovery. (Source: <a href=\"https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">City of Troy, Legal Claims for Overflows and Backups<\/a>)"
       }
     }
   ]
@@ -214,205 +208,202 @@
 }
 </script>
 </head>
-<body class="font-sans text-gray-200 bg-slate-900 min-h-screen flex flex-col justify-between pb-16 md:pb-0">
-    <a href="tel:2488258312" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3 px-4 text-center font-outfit font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl border-t border-red-500 md:hidden block pulse-btn" aria-label="EMERGENCY CALL: (248) 825-8312 (24/7 DISPATCH)">
-        <span class="flex items-center justify-center gap-2">🚨 EMERGENCY CALL: (248) 825-8312 (24/7 DISPATCH)</span>
+<body class="font-sans text-ink-900 bg-white min-h-screen flex flex-col justify-between pb-16 md:pb-0">
+    <a href="tel:2488258312" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3.5 px-4 text-center font-outfit font-bold text-sm shadow-lg border-t border-emergency-700 md:hidden block transition-colors" aria-label="Emergency call: (248) 825-8312 (24/7 dispatch)">
+        <span class="flex items-center justify-center gap-2 tabular-nums"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Emergency call: (248) 825-8312 (24/7 dispatch)</span></span>
     </a>
-    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
-            <a href="/" class="flex items-center gap-2 shrink-0" aria-label="OAKLAND SEWER PROS home">
-                <div class="p-2 bg-emergency-600 rounded-lg text-white font-bold text-lg font-outfit">OS</div>
-                <div class="leading-tight">
-                    <span class="block text-white font-extrabold text-base sm:text-lg tracking-tight font-outfit">OAKLAND SEWER</span>
-                    <span class="block text-xs font-semibold tracking-wider text-red-500 uppercase">PROS</span>
-                </div>
+    <header id="site-header" class="site-header sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Oakland Sewer Pros home">
+                <span class="w-1 h-7 bg-emergency-600 rounded-xs shrink-0" aria-hidden="true"></span>
+                <span class="text-white font-outfit font-extrabold text-xl sm:text-[1.375rem] tracking-[-0.03em] leading-none">Oakland Sewer Pros</span>
             </a>
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary">
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Services</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-64 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" role="menu">
-                <a href="/services" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Basement Sanitization</a>
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-64 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50" role="menu">
+                <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Basement Sanitization</a>
             </div>
         </div>
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Service Areas</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-48 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <a href="/royal-oak" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Royal Oak</a><a href="/troy" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Troy</a><a href="/birmingham" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Birmingham</a><a href="/berkley" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Berkley</a><a href="/clawson" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Clawson</a>
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-48 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50">
+                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
             </div>
         </div>
-        <a href="/about" class="text-gray-300 hover:text-white transition-colors">About</a>
-        <a href="/contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+        <a href="/about" class="text-slate-200 hover:text-white transition-colors">About</a>
+        <a href="/contact" class="text-slate-200 hover:text-white transition-colors">Contact</a>
     </nav>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5 shrink-0">
                 <details class="md:hidden relative">
-        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-slate-800 rounded-lg">Menu</summary>
-        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl z-50">
-            <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Services</p>
-            <a href="/services" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Basement Sanitization</a>
-            <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Service areas</p>
-            <a href="/royal-oak" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Clawson</a>
-            <a href="/about" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">About</a>
-            <a href="/contact" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Contact</a>
-            <a href="/privacy" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Privacy</a>
+        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-white/25 rounded-md hover:border-white/40 transition-colors">Menu</summary>
+        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-white border border-stone-200 rounded-md py-2 shadow-xl z-50">
+            <p class="px-4 pt-2 pb-1 text-sm font-outfit font-bold text-ink-900">Services</p>
+            <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Basement Sanitization</a>
+            <p class="px-4 pt-3 pb-1 text-sm font-outfit font-bold text-ink-900 border-t border-stone-200 mt-1">Service areas</p>
+            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+            <div class="border-t border-stone-200 mt-1 pt-1">
+                <a href="/about" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">About</a>
+                <a href="/contact" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Contact</a>
+                <a href="/privacy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Privacy</a>
+            </div>
         </div>
     </details>
-                <a href="tel:2488258312" aria-label="Call (248) 825-8312" class="flex items-center justify-center gap-2 p-2.5 sm:px-4 sm:py-2 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-sm rounded-lg transition-colors shadow-lg">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <a href="tel:2488258312" aria-label="Call (248) 825-8312" class="cta-call flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-emergency-600 hover:bg-emergency-700 text-white font-semibold text-sm rounded-md tabular-nums">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                     <span class="hidden sm:inline">(248) 825-8312</span>
                 </a>
             </div>
         </div>
     </header>
     <main class="flex-grow">
-        <div class="max-w-6xl mx-auto px-4 pt-6"><nav aria-label="Breadcrumb" class="mb-6"><ol class="flex flex-wrap items-center gap-2 text-xs text-gray-300"><li><a href="/" class="text-red-400 hover:text-red-300 underline">Home</a></li><li aria-hidden="true" class="text-gray-500">/</li><li><a href="/troy" class="text-red-400 hover:text-red-300 underline">Troy</a></li><li aria-hidden="true" class="text-gray-500">/</li><li aria-current="page" class="text-gray-200">Flooded Basement Cleanup</li></ol></nav></div>
-        <section class="relative bg-slate-950/40 py-12 md:py-20 px-4 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto text-center">
-            <p class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-red-950/60 border border-red-500/30 text-red-300 rounded-full text-xs font-extrabold uppercase tracking-widest mb-6">🚨 24/7 Emergency Dispatch • Average Arrival: 30–45 Minutes in Troy, MI</p>
-            <h1 class="text-3xl md:text-5xl font-outfit font-extrabold text-white leading-tight tracking-tight">Flooded Basement Cleanup &amp; Emergency Water Removal in Troy, MI</h1>
-            <p class="text-base md:text-lg text-gray-300 mt-6 leading-relaxed max-w-2xl mx-auto">Standing water in your lower level? Our emergency crews provide fast flooded basement cleanup and water removal in Troy, MI, arriving on-site in 30–45 minutes. Whether your split-level flooded from heavy rainfall or a failed pump, Troy&#x27;s dedicated basement flood clean up team extracts water, removes wet carpet, and dries walls fast.</p>
-            <div class="mt-8 flex justify-center"><a href="tel:2488258312" class="flex items-center justify-center gap-2 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-base rounded-xl shadow-xl w-full sm:w-auto pulse-btn ">📞 Call (248) 825-8312 — 24/7 Live Emergency Dispatch</a></div>
+        <div class="bg-navy-900"><div class="max-w-6xl mx-auto px-4 pt-6"><nav aria-label="Breadcrumb"><ol class="flex flex-wrap items-center gap-2 text-sm text-slate-300"><li><a href="/" class="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">Home</a></li><li aria-hidden="true" class="text-slate-500">/</li><li><a href="/troy" class="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">Troy</a></li><li aria-hidden="true" class="text-slate-500">/</li><li aria-current="page" class="text-white font-medium">Flooded Basement Cleanup</li></ol></nav></div></div>
+        <section class="bg-navy-900 text-white pt-8 pb-14 md:pt-12 md:pb-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-4xl">
+                <h1 class="text-[2.125rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">Flooded Basement Cleanup &amp; Emergency Water Removal in Troy, MI</h1>
+                <p class="text-base text-slate-200 mt-5 leading-[1.68] max-w-[65ch]">Standing water in your lower level? Our emergency crews provide fast flooded basement cleanup and water removal in Troy, MI, arriving on-site in 30–45 minutes. Whether your split-level flooded from heavy rainfall or a failed pump, Troy&#x27;s dedicated basement flood clean up team extracts water, removes wet carpet, and dries walls fast.</p>
+                <div class="mt-8"><a href="tel:2488258312" class="cta-call inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-outfit font-bold text-base rounded-md w-full sm:w-auto tabular-nums "><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Call (248) 825-8312 — 24/7 Live Emergency Dispatch</span></a></div>
+            </div>
         </div>
     </section>
-    <section class="py-16 bg-slate-900 px-4">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <article class="lg:col-span-8 space-y-6 bg-slate-950/40 border border-slate-800/80 p-6 md:p-8 rounded-2xl">
-                <h2 class="text-2xl font-outfit font-extrabold text-white">Basement water removal in Troy's finished lower levels</h2>
-<p class="text-sm text-gray-300 leading-relaxed">A flooded basement in Troy is often a finished room. Lower levels hold carpet, drywall, and furniture a few inches above the slab. Basement water removal has to deal with that carpet and the pad, not only with a bare floor around a floor drain.</p><figure class="my-8"><picture>
+    <section class="py-14 md:py-16 bg-white px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <article class="lg:col-span-8 space-y-5">
+                <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Basement water removal in Troy's finished lower levels</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">A flooded basement in Troy is often a finished room. Lower levels hold carpet, drywall, and furniture a few inches above the slab. Basement water removal has to deal with that carpet and the pad, not only with a bare floor around a floor drain.</p><figure class="my-8"><picture>
         <source srcset="/images/peeling-paint-on-damaged-wall-480.webp 480w, /images/peeling-paint-on-damaged-wall-800.webp 800w, /images/peeling-paint-on-damaged-wall.webp 972w" sizes="(max-width: 768px) 100vw, 640px" type="image/webp">
-        <img src="/images/peeling-paint-on-damaged-wall.webp" alt="Peeling paint on a damaged interior wall." width="972" height="648" class="w-full h-auto max-h-[350px] object-cover rounded-xl border border-slate-800 shadow-lg" loading="lazy" decoding="async">
+        <img src="/images/peeling-paint-on-damaged-wall.webp" alt="Peeling paint on a damaged interior wall." width="972" height="648" class="w-full h-auto max-h-[400px] object-cover rounded-md border border-stone-200" loading="lazy" decoding="async">
     </picture></figure>
-<p class="text-sm text-gray-300 leading-relaxed">This page is about getting the water out in the first hours. Drying walls and floors afterward is <a href="/troy-water-damage-restoration" class="text-red-400 hover:text-red-300 underline font-medium">water damage restoration in Troy</a>. If the floor drain also backed up, the water is sewage and the extraction page is <a href="/troy-sewage-extraction" class="text-red-400 hover:text-red-300 underline font-medium">sewage extraction in Troy</a>.</p>
-<h2 class="text-2xl font-outfit font-extrabold text-white">Emergency Basement Water Removal & Flood Clean Up in Troy</h2>
-<p class="text-sm text-gray-300 leading-relaxed">Searching for an experienced basement water damage company in Troy, MI? Rapid basement water removal is vital to stop water wicking up drywall and soaking beneath carpet pad. Our high-capacity extraction pumps remove standing water within hours, preparing your lower level for complete sanitization and structural restoration.</p>
-<h3 class="text-lg font-outfit font-bold text-white">Cleanup versus drying in a Troy basement</h3>
-<p class="text-sm text-gray-300 leading-relaxed">Flooded basement cleanup is the removal and the wash-down. Water damage is what remains in the gypsum and the sill plates after the floor looks dry. Troy finished basements hide that moisture behind baseboard. A crew should use a moisture check on the walls, not a palm on the carpet. The broader process is <a href="/troy-water-damage-restoration" class="text-red-400 hover:text-red-300 underline font-medium">water damage restoration in Troy</a>. For water removal and drying, call <a href="tel:2488258312" class="text-red-400 hover:text-red-300 underline font-medium">(248) 825-8312</a>.</p>
-<ul class="list-disc list-inside text-sm text-gray-300 space-y-1.5 pl-2"><li>Berber and pad in a family room usually come out if they were under standing water. Ask before you assume they can be dried in place.</li><li>A basement bedroom needs the furniture moved before air can reach the walls. That labor is part of the scope you agree to.</li><li>The city handles street storm drains, not a restoration crew.</li><li>Insurance for sudden water depends on your policy. Ask your insurer.</li></ul>
-<h2 class="text-2xl font-outfit font-extrabold text-white">Basement flooding causes Troy homeowners can actually check</h2>
-<p class="text-sm text-gray-300 leading-relaxed">Look, from the stairs, at three things: is the sump pit overflowing, is water coming over the window-well rim, and is the floor drain the source? Those three have different fixes. Pumping without answering them just refills the room. George W. Kuhn is one of Troy's three wastewater districts. It is a regional system, not the cause of every wet basement.</p>
-<div class="bg-red-950/40 border border-red-500/30 p-5 rounded-xl space-y-3">
-        <h3 class="text-base font-outfit font-extrabold text-red-300">Before a Troy crew arrives</h3>
-        <ul class="list-disc list-inside text-sm text-gray-300 space-y-1.5 pl-2"><li>Photograph the water line on the drywall from a dry step.</li><li>Move vehicles if the driveway is the only place to stage fans.</li><li>Leave wet carpet where it is if sewage is possible.</li><li>Write down how long the water sat. Hours versus days changes the drying plan.</li></ul>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">This page is about getting the water out in the first hours. Drying walls and floors afterward is <a href="/troy-water-damage-restoration" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">water damage restoration in Troy</a>. If the floor drain also backed up, the water is sewage and the extraction page is <a href="/troy-sewage-extraction" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage extraction in Troy</a>.</p>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Emergency Basement Water Removal & Flood Clean Up in Troy</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Searching for an experienced basement water damage company in Troy, MI? Rapid basement water removal is vital to stop water wicking up drywall and soaking beneath carpet pad. Our high-capacity extraction pumps remove standing water within hours, preparing your lower level for complete sanitization and structural restoration.</p>
+<h3 class="text-base font-outfit font-bold text-ink-900 pt-2">Cleanup versus drying in a Troy basement</h3>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Flooded basement cleanup is the removal and the wash-down. Water damage is what remains in the gypsum and the sill plates after the floor looks dry. Troy finished basements hide that moisture behind baseboard. A crew should use a moisture check on the walls, not a palm on the carpet. The broader process is <a href="/troy-water-damage-restoration" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">water damage restoration in Troy</a>. For water removal and drying, call <a href="tel:2488258312" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">(248) 825-8312</a>.</p>
+<ul class="list-disc pl-5 text-base text-ink-700 leading-[1.68] space-y-2 max-w-[65ch]"><li>Berber and pad in a family room usually come out if they were under standing water. Ask before you assume they can be dried in place.</li><li>A basement bedroom needs the furniture moved before air can reach the walls. That labor is part of the scope you agree to.</li><li>The city handles street storm drains, not a restoration crew.</li><li>Insurance for sudden water depends on your policy. Ask your insurer.</li></ul>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Basement flooding causes Troy homeowners can actually check</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Look, from the stairs, at three things: is the sump pit overflowing, is water coming over the window-well rim, and is the floor drain the source? Those three have different fixes. Pumping without answering them just refills the room. George W. Kuhn is one of Troy's three wastewater districts. It is a regional system, not the cause of every wet basement.</p>
+<div class="bg-stone-50 border-l-4 border-emergency-600 p-6 rounded-r-md space-y-3 my-6">
+        <h3 class="text-base font-outfit font-bold text-ink-900">Before a Troy crew arrives</h3>
+        <ul class="list-disc pl-5 text-base text-ink-700 leading-[1.68] space-y-2 max-w-[65ch]"><li>Photograph the water line on the drywall from a dry step.</li><li>Move vehicles if the driveway is the only place to stage fans.</li><li>Leave wet carpet where it is if sewage is possible.</li><li>Write down how long the water sat. Hours versus days changes the drying plan.</li></ul>
     </div>
-<p class="text-sm text-gray-300 leading-relaxed">If the flood was contaminated, continue at <a href="/troy-basement-sanitization" class="text-red-400 hover:text-red-300 underline font-medium">Troy basement sanitization</a>. City links are on <a href="/troy" class="text-red-400 hover:text-red-300 underline font-medium">the Troy page</a>.</p>
-<div class="border-t border-slate-800/60 pt-6 mt-6">
-        <h2 class="text-lg font-outfit font-bold text-white mb-3">Flooded basement cleanup in nearby cities</h2>
-        <p class="text-sm text-gray-300 leading-relaxed">Same problem, different city? See <a href="/royal-oak-flooded-basement" class="text-red-400 hover:text-red-300 underline font-medium">flooded basement cleanup in Royal Oak</a>, <a href="/birmingham-flooded-basement" class="text-red-400 hover:text-red-300 underline font-medium">flooded basement cleanup in Birmingham</a>, <a href="/berkley-flooded-basement" class="text-red-400 hover:text-red-300 underline font-medium">flooded basement cleanup in Berkley</a> or <a href="/clawson-flooded-basement" class="text-red-400 hover:text-red-300 underline font-medium">flooded basement cleanup in Clawson</a>.</p>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">If the flood was contaminated, continue at <a href="/troy-basement-sanitization" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Troy basement sanitization</a>. City links are on <a href="/troy" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">the Troy page</a>.</p>
+<div class="border-t border-stone-200 pt-6 mt-8">
+        <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Flooded basement cleanup in nearby cities</h2>
+        <p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Same problem, different city? See <a href="/royal-oak-flooded-basement" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">flooded basement cleanup in Royal Oak</a>, <a href="/birmingham-flooded-basement" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">flooded basement cleanup in Birmingham</a>, <a href="/berkley-flooded-basement" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">flooded basement cleanup in Berkley</a> or <a href="/clawson-flooded-basement" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">flooded basement cleanup in Clawson</a>.</p>
     </div>
             </article>
-            <nav aria-label="Services in Troy" class="lg:col-span-4 bg-slate-950/80 border border-slate-800 p-6 rounded-2xl space-y-4">
-        <p class="text-lg font-outfit font-extrabold text-white border-b border-slate-800 pb-3">Services in Troy</p>
-        <div class="flex flex-col gap-2"><a href="/troy-sewer-cleanup" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">Sewer Backup Cleanup in Troy</a><a href="/troy-sewage-extraction" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">Sewage Extraction in Troy</a><a href="/troy-flooded-basement" aria-current="page" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-emergency-600/10 border-emergency-600/30 text-red-400">Flooded Basement Cleanup in Troy</a><a href="/troy-sump-pump-repair" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">Sump Pump Repair in Troy</a><a href="/troy-basement-sanitization" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">Basement Sanitization in Troy</a><a href="/troy-water-damage-restoration" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">Water Damage Restoration in Troy</a></div>
-        <a href="/troy" class="block text-sm text-red-400 hover:text-red-300 underline">Troy service area</a>
+            <nav aria-label="Services in Troy" class="lg:col-span-4 lg:sticky lg:top-24 bg-stone-50 border border-stone-200 p-6 rounded-md space-y-4">
+        <p class="text-base font-outfit font-bold text-ink-900 border-b border-stone-200 pb-3">Services in Troy</p>
+        <div class="flex flex-col gap-1"><a href="/troy-sewer-cleanup" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">Sewer Backup Cleanup in Troy</a><a href="/troy-sewage-extraction" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">Sewage Extraction in Troy</a><a href="/troy-flooded-basement" aria-current="page" class="block px-3.5 py-2.5 text-sm font-semibold text-ink-900 bg-white border-l-2 border-emergency-600 rounded-r-md">Flooded Basement Cleanup in Troy</a><a href="/troy-sump-pump-repair" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">Sump Pump Repair in Troy</a><a href="/troy-basement-sanitization" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">Basement Sanitization in Troy</a><a href="/troy-water-damage-restoration" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">Water Damage Restoration in Troy</a></div>
+        <div class="pt-3 border-t border-stone-200">
+            <a href="/troy" class="inline-block text-sm text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Troy service area</a>
+        </div>
     </nav>
         </div>
     </section>
-    <section class="py-12 bg-slate-950 px-4 border-t border-b border-slate-800">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-sm"><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">Direct Insurance Billing</span>
-                <span class="text-xs text-gray-300">We document moisture levels, photograph affected materials, and bill your homeowner&#x27;s insurance directly to minimize out-of-pocket costs.</span>
-            </div>
-        </div><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">30–45 Min Emergency Dispatch</span>
-                <span class="text-xs text-gray-300">Dispatched certified local response teams arrive fast with commercial truck-mounted extraction equipment.</span>
-            </div>
-        </div><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">100% Free On-Site Estimates</span>
-                <span class="text-xs text-gray-300">Get upfront written scope and pricing before any water damage or sewage cleanup work begins.</span>
-            </div>
+    <section class="py-10 bg-stone-50 px-4 border-y border-stone-200">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-stone-200"><div class=" space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">Direct Insurance Billing</p>
+                <p class="text-sm text-ink-600 leading-relaxed">We document moisture levels, photograph affected materials, and bill your homeowner&#x27;s insurance directly to minimize out-of-pocket costs.</p>
+        </div><div class="md:pl-8 space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">30–45 Min Emergency Dispatch</p>
+                <p class="text-sm text-ink-600 leading-relaxed">Dispatched certified local response teams arrive fast with commercial truck-mounted extraction equipment.</p>
+        </div><div class="md:pl-8 space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">100% Free On-Site Estimates</p>
+                <p class="text-sm text-ink-600 leading-relaxed">Get upfront written scope and pricing before any water damage or sewage cleanup work begins.</p>
         </div></div>
     </section>
     
-    <section id="faq" class="py-16 bg-slate-900 px-4">
+    <section id="faq" class="py-16 md:py-20 bg-white px-4 border-t border-stone-200">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-2xl font-outfit font-extrabold text-white text-center mb-10">Troy questions</h2>
-            <div class="space-y-4"><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-6">Troy questions</h2>
+            <div class="border-t border-stone-200"><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Why are Troy finished basements a bigger water-removal job?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Carpet, pad, and drywall in a split-level or subdivision basement hold more water than a bare utility floor. The visible puddle is the small part.</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Carpet, pad, and drywall in a split-level or subdivision basement hold more water than a bare utility floor. The visible puddle is the small part.</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Does Troy&#x27;s sewer district matter after a basement flood?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">It can matter for a claim. Troy discharges through three districts: Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Check with the Troy Water Division via the city portal to determine which district serves your address before anyone blames the street. (Source: <a href="https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Troy City Council agenda, November 14, 2022</a>)</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">It can matter for a claim. Troy discharges through three districts: Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Check with the Troy Water Division via the city portal to determine which district serves your address before anyone blames the street. (Source: <a href="https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Troy City Council agenda, November 14, 2022</a>)</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Is basement flooding the same as water damage?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Flooding is the water. Water damage is the harm to materials after it sits. The Troy water damage page covers drying and repair decisions.</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Flooding is the water. Water damage is the harm to materials after it sits. The Troy water damage page covers drying and repair decisions.</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>If the Troy lower level smells like a drain, which city office handles that?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Report city sewer main backups to the Troy Water Division or Troy Police dispatch online, and call (248) 825-8312 for immediate private basement flood pumping and water removal. (Source: <a href="https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">City of Troy, Legal Claims for Overflows and Backups</a>)</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Report city sewer main backups to the Troy Water Division or Troy Police dispatch online, and call (248) 825-8312 for immediate private basement flood pumping and water removal. (Source: <a href="https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">City of Troy, Legal Claims for Overflows and Backups</a>)</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>What should I tell a crew about a flooded Troy basement?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Whether the room is finished with carpet, and whether sewage came up a drain. If the public system is involved, a written claim to the City Attorney&#x27;s Office is due within 45 days of discovery. (Source: <a href="https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">City of Troy, Legal Claims for Overflows and Backups</a>)</div>
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Whether the room is finished with carpet, and whether sewage came up a drain. If the public system is involved, a written claim to the City Attorney&#x27;s Office is due within 45 days of discovery. (Source: <a href="https://troymi.gov/departments/public_works/water_and_sewer/legal_claims.php" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">City of Troy, Legal Claims for Overflows and Backups</a>)</div>
         </details></div>
         </div>
     </section>
     
     </main>
-    <footer class="bg-slate-950 text-gray-300 py-10 text-xs border-t border-slate-800">
+    <footer class="bg-navy-900 text-slate-300 py-14 border-t border-navy-800">
         <div class="max-w-6xl mx-auto px-4 text-left">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
                 <nav aria-label="Footer services">
-                    <p class="text-white font-bold mb-3">Services</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/services" class="hover:text-white transition-colors">All services</a></li><li><a href="/water-damage-restoration" class="hover:text-white transition-colors">Water Damage Restoration</a></li><li><a href="/sewer-backup-cleanup" class="hover:text-white transition-colors">Sewer Backup Cleanup</a></li><li><a href="/sewage-extraction" class="hover:text-white transition-colors">Sewage Extraction</a></li><li><a href="/flooded-basement-cleanup" class="hover:text-white transition-colors">Flooded Basement Cleanup</a></li><li><a href="/sump-pump-repair" class="hover:text-white transition-colors">Sump Pump Repair</a></li><li><a href="/basement-sanitization" class="hover:text-white transition-colors">Basement Sanitization</a></li></ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Services</p>
+                    <ul class="space-y-2.5"><li><a href="/services" class="text-slate-300 hover:text-white transition-colors">All services</a></li><li><a href="/water-damage-restoration" class="text-slate-300 hover:text-white transition-colors">Water Damage Restoration</a></li><li><a href="/sewer-backup-cleanup" class="text-slate-300 hover:text-white transition-colors">Sewer Backup Cleanup</a></li><li><a href="/sewage-extraction" class="text-slate-300 hover:text-white transition-colors">Sewage Extraction</a></li><li><a href="/flooded-basement-cleanup" class="text-slate-300 hover:text-white transition-colors">Flooded Basement Cleanup</a></li><li><a href="/sump-pump-repair" class="text-slate-300 hover:text-white transition-colors">Sump Pump Repair</a></li><li><a href="/basement-sanitization" class="text-slate-300 hover:text-white transition-colors">Basement Sanitization</a></li></ul>
                 </nav>
                 <nav aria-label="Footer service areas">
-                    <p class="text-white font-bold mb-3">Service areas</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/royal-oak" class="hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="hover:text-white transition-colors">Clawson</a></li></ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Service areas</p>
+                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li></ul>
                 </nav>
-                <div>
-                <nav aria-label="Footer homeowner resources" class="mb-6">
-                    <p class="text-white font-bold mb-3">Homeowner resources</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/sewer-backup-claim-guide" class="hover:text-white transition-colors">Sewer backup claim guide (45-day notice)</a></li><li><a href="/george-w-kuhn-drainage-district" class="hover:text-white transition-colors">George W. Kuhn Drainage District</a></li><li><a href="/basement-flood-checklist" class="hover:text-white transition-colors">Printable basement flood checklist</a></li></ul>
+                <nav aria-label="Footer homeowner resources">
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Homeowner resources</p>
+                    <ul class="space-y-2.5"><li><a href="/sewer-backup-claim-guide" class="text-slate-300 hover:text-white transition-colors">Sewer backup claim guide (45-day notice)</a></li><li><a href="/george-w-kuhn-drainage-district" class="text-slate-300 hover:text-white transition-colors">George W. Kuhn Drainage District</a></li><li><a href="/basement-flood-checklist" class="text-slate-300 hover:text-white transition-colors">Printable basement flood checklist</a></li></ul>
                 </nav>
                 <nav aria-label="Footer company">
-                    <p class="text-white font-bold mb-3">Company</p>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-                        <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
-                        <li><a href="/privacy" class="hover:text-white transition-colors">Privacy</a></li>
-                        <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
-                        <li><a href="tel:2488258312" class="hover:text-white transition-colors">Call (248) 825-8312</a></li>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Company</p>
+                    <ul class="space-y-2.5">
+                        <li><a href="/about" class="text-slate-300 hover:text-white transition-colors">About</a></li>
+                        <li><a href="/contact" class="text-slate-300 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="/privacy" class="text-slate-300 hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="/terms" class="text-slate-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="tel:2488258312" class="text-white font-semibold hover:text-slate-200 tabular-nums transition-colors">Call (248) 825-8312</a></li>
                     </ul>
                 </nav>
-                </div>
             </div>
-            <div class="mt-8 border-t border-slate-800 pt-6 space-y-3 leading-relaxed text-gray-300">
+            <div class="mt-12 border-t border-white/12 pt-8 space-y-3 text-sm leading-relaxed text-slate-300">
                 <p>Oakland Sewer Pros is a free service to assist homeowners in connecting with local service providers. All contractors/providers are independent and Oakland Sewer Pros does not warrant or guarantee any work performed. It is the responsibility of the homeowner to verify that the hired contractor furnishes the necessary license and insurance required for the work being performed. All persons depicted in a photo or video are actors or models and not contractors listed on Oakland Sewer Pros.</p>
                 <p>Same-day and 24/7 emergency services are subject to provider participation, location, technician availability, and demand. Availability is not guaranteed and may vary by market and appointment capacity.</p>
-                <p>&copy; 2026 Oakland Sewer Pros. All rights reserved.</p>
+                <p class="text-slate-400 pt-2">&copy; 2026 Oakland Sewer Pros. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <script>
+        (function(){var h=document.getElementById('site-header');if(!h)return;var u=function(){h.classList.toggle('is-scrolled',window.scrollY>8);};window.addEventListener('scroll',u,{passive:true});u();})();
+    </script>
 </body>
 </html>

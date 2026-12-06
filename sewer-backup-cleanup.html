@@ -84,12 +84,6 @@
     </style>
     <link rel="stylesheet" href="/css/main.css">
     <style>
-        .pulse-btn { animation: pulse-danger 2.2s infinite; }
-        @keyframes pulse-danger {
-            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
-            70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-        }
         details summary::-webkit-details-marker { display: none; }
         summary { list-style: none; }
 </style>
@@ -163,7 +157,7 @@
       "name": "Who fixes the public main?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "The city that owns it. Royal Oak, for example, says the city is responsible for the main and the homeowner for the lateral through the connection. Call the city number for that city. Call (248) 825-8312 for a cleanup company inside the house. (Source: <a href=\"https://www.romi.gov/384/Sewer-Division\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">City of Royal Oak Sewer Division<\/a>)"
+        "text": "The city that owns it. Royal Oak, for example, says the city is responsible for the main and the homeowner for the lateral through the connection. Call the city number for that city. Call (248) 825-8312 for a cleanup company inside the house. (Source: <a href=\"https://www.romi.gov/384/Sewer-Division\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">City of Royal Oak Sewer Division<\/a>)"
       }
     },
     {
@@ -171,7 +165,7 @@
       "name": "How long do I have to notify a city?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Michigan law requires written notice within 45 days of discovering the damage before compensation for a sewage disposal event is possible. Include your name, address, and phone, the property address, the discovery date, and a brief description. You send that letter. The claim guide lists each city&#x27;s contact. (Source: <a href=\"https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-691-1419\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">Michigan Legislature, MCL 691.1419<\/a>)"
+        "text": "Michigan law requires written notice within 45 days of discovering the damage before compensation for a sewage disposal event is possible. Include your name, address, and phone, the property address, the discovery date, and a brief description. You send that letter. The claim guide lists each city&#x27;s contact. (Source: <a href=\"https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-691-1419\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">Michigan Legislature, MCL 691.1419<\/a>)"
       }
     },
     {
@@ -179,7 +173,7 @@
       "name": "Why does heavy rain show up in Oakland County basements?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "In a combined system, sanitary sewage and stormwater share pipes. The George W. Kuhn district&#x27;s wet-weather flow is typically more than 93 percent stormwater. The retention basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons. Those figures describe the district, not a single house. (Source: <a href=\"https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">Oakland County Water Resources Commissioner, George W. Kuhn Retention Treatment Basin<\/a>)"
+        "text": "In a combined system, sanitary sewage and stormwater share pipes. The George W. Kuhn district&#x27;s wet-weather flow is typically more than 93 percent stormwater. The retention basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons. Those figures describe the district, not a single house. (Source: <a href=\"https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">Oakland County Water Resources Commissioner, George W. Kuhn Retention Treatment Basin<\/a>)"
       }
     },
     {
@@ -187,7 +181,7 @@
       "name": "Is a sewer backup my pipe or the city's?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "It depends where the blockage is. The city generally handles the main in the street and the homeowner the lateral in the yard; Royal Oak says the homeowner&#x27;s part runs up to and including the connection. If water is still coming in, call your city&#x27;s sewer number so it can check the main. (Source: <a href=\"https://www.romi.gov/384/Sewer-Division\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-red-400 hover:text-red-300 underline font-medium\">City of Royal Oak Sewer Division<\/a>)"
+        "text": "It depends where the blockage is. The city generally handles the main in the street and the homeowner the lateral in the yard; Royal Oak says the homeowner&#x27;s part runs up to and including the connection. If water is still coming in, call your city&#x27;s sewer number so it can check the main. (Source: <a href=\"https://www.romi.gov/384/Sewer-Division\" target=\"_blank\" rel=\"noopener noreferrer\" class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors\">City of Royal Oak Sewer Division<\/a>)"
       }
     }
   ]
@@ -210,199 +204,194 @@
 }
 </script>
 </head>
-<body class="font-sans text-gray-200 bg-slate-900 min-h-screen flex flex-col justify-between pb-16 md:pb-0">
-    <a href="tel:2488258312" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3 px-4 text-center font-outfit font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl border-t border-red-500 md:hidden block pulse-btn" aria-label="EMERGENCY CALL: (248) 825-8312 (24/7 DISPATCH)">
-        <span class="flex items-center justify-center gap-2">🚨 EMERGENCY CALL: (248) 825-8312 (24/7 DISPATCH)</span>
+<body class="font-sans text-ink-900 bg-white min-h-screen flex flex-col justify-between pb-16 md:pb-0">
+    <a href="tel:2488258312" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3.5 px-4 text-center font-outfit font-bold text-sm shadow-lg border-t border-emergency-700 md:hidden block transition-colors" aria-label="Emergency call: (248) 825-8312 (24/7 dispatch)">
+        <span class="flex items-center justify-center gap-2 tabular-nums"><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Emergency call: (248) 825-8312 (24/7 dispatch)</span></span>
     </a>
-    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
-            <a href="/" class="flex items-center gap-2 shrink-0" aria-label="OAKLAND SEWER PROS home">
-                <div class="p-2 bg-emergency-600 rounded-lg text-white font-bold text-lg font-outfit">OS</div>
-                <div class="leading-tight">
-                    <span class="block text-white font-extrabold text-base sm:text-lg tracking-tight font-outfit">OAKLAND SEWER</span>
-                    <span class="block text-xs font-semibold tracking-wider text-red-500 uppercase">PROS</span>
-                </div>
+    <header id="site-header" class="site-header sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Oakland Sewer Pros home">
+                <span class="w-1 h-7 bg-emergency-600 rounded-xs shrink-0" aria-hidden="true"></span>
+                <span class="text-white font-outfit font-extrabold text-xl sm:text-[1.375rem] tracking-[-0.03em] leading-none">Oakland Sewer Pros</span>
             </a>
-            <nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary">
+            <nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Services</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-64 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" role="menu">
-                <a href="/services" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">Basement Sanitization</a>
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-64 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50" role="menu">
+                <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">Basement Sanitization</a>
             </div>
         </div>
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Service Areas</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-48 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
-                <a href="/royal-oak" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Royal Oak</a><a href="/troy" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Troy</a><a href="/birmingham" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Birmingham</a><a href="/berkley" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Berkley</a><a href="/clawson" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Clawson</a>
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-48 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50">
+                <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
             </div>
         </div>
-        <a href="/about" class="text-gray-300 hover:text-white transition-colors">About</a>
-        <a href="/contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+        <a href="/about" class="text-slate-200 hover:text-white transition-colors">About</a>
+        <a href="/contact" class="text-slate-200 hover:text-white transition-colors">Contact</a>
     </nav>
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5 shrink-0">
                 <details class="md:hidden relative">
-        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-slate-800 rounded-lg">Menu</summary>
-        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl z-50">
-            <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Services</p>
-            <a href="/services" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Basement Sanitization</a>
-            <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Service areas</p>
-            <a href="/royal-oak" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Clawson</a>
-            <a href="/about" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">About</a>
-            <a href="/contact" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Contact</a>
-            <a href="/privacy" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Privacy</a>
+        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-white/25 rounded-md hover:border-white/40 transition-colors">Menu</summary>
+        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-white border border-stone-200 rounded-md py-2 shadow-xl z-50">
+            <p class="px-4 pt-2 pb-1 text-sm font-outfit font-bold text-ink-900">Services</p>
+            <a href="/services" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">All services</a><a href="/water-damage-restoration" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Water Damage Restoration</a><a href="/sewer-backup-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewer Backup Cleanup</a><a href="/sewage-extraction" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sewage Extraction</a><a href="/flooded-basement-cleanup" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Flooded Basement Cleanup</a><a href="/sump-pump-repair" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Sump Pump Repair</a><a href="/basement-sanitization" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Basement Sanitization</a>
+            <p class="px-4 pt-3 pb-1 text-sm font-outfit font-bold text-ink-900 border-t border-stone-200 mt-1">Service areas</p>
+            <a href="/royal-oak" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Royal Oak</a><a href="/troy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Troy</a><a href="/birmingham" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Birmingham</a><a href="/berkley" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Berkley</a><a href="/clawson" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">Clawson</a>
+            <div class="border-t border-stone-200 mt-1 pt-1">
+                <a href="/about" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">About</a>
+                <a href="/contact" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Contact</a>
+                <a href="/privacy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Privacy</a>
+            </div>
         </div>
     </details>
-                <a href="tel:2488258312" aria-label="Call (248) 825-8312" class="flex items-center justify-center gap-2 p-2.5 sm:px-4 sm:py-2 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-sm rounded-lg transition-colors shadow-lg">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <a href="tel:2488258312" aria-label="Call (248) 825-8312" class="cta-call flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-emergency-600 hover:bg-emergency-700 text-white font-semibold text-sm rounded-md tabular-nums">
+                    <svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
                     <span class="hidden sm:inline">(248) 825-8312</span>
                 </a>
             </div>
         </div>
     </header>
     <main class="flex-grow">
-        <div class="max-w-6xl mx-auto px-4 pt-6"><nav aria-label="Breadcrumb" class="mb-6"><ol class="flex flex-wrap items-center gap-2 text-xs text-gray-300"><li><a href="/" class="text-red-400 hover:text-red-300 underline">Home</a></li><li aria-hidden="true" class="text-gray-500">/</li><li><a href="/services" class="text-red-400 hover:text-red-300 underline">Services</a></li><li aria-hidden="true" class="text-gray-500">/</li><li aria-current="page" class="text-gray-200">24/7 Emergency Sewer Backup Cleanup &amp; Sewage Removal in Oakland County, MI</li></ol></nav></div>
-        <section class="bg-slate-950/40 py-12 md:py-16 px-4 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto">
-            <p class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-red-950/60 border border-red-500/30 text-red-300 rounded-full text-xs font-extrabold uppercase tracking-widest mb-4">🚨 24/7 Emergency Dispatch • Average Arrival: 30–45 Minutes in Oakland County</p>
-            <h1 class="text-3xl md:text-5xl font-outfit font-extrabold text-white leading-tight">24/7 Emergency Sewer Backup Cleanup &amp; Sewage Removal in Oakland County, MI</h1>
-            <div class="text-base md:text-lg text-gray-300 mt-6 leading-relaxed space-y-4"><p>Dealing with a sewage backup in your basement? Our emergency sewer backup cleanup crews dispatch across Oakland County, MI within 30–45 minutes. We immediately extract contaminated blackwater, apply hospital-grade antimicrobial disinfection, and bill your insurance directly.</p></div>
-            <div class="mt-8"><a href="tel:2488258312" class="flex items-center justify-center gap-2 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-base rounded-xl shadow-xl w-full sm:w-auto pulse-btn ">📞 Call (248) 825-8312 — 24/7 Live Emergency Dispatch</a></div>
+        <div class="bg-navy-900"><div class="max-w-6xl mx-auto px-4 pt-6"><nav aria-label="Breadcrumb"><ol class="flex flex-wrap items-center gap-2 text-sm text-slate-300"><li><a href="/" class="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">Home</a></li><li aria-hidden="true" class="text-slate-500">/</li><li><a href="/services" class="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">Services</a></li><li aria-hidden="true" class="text-slate-500">/</li><li aria-current="page" class="text-white font-medium">24/7 Emergency Sewer Backup Cleanup &amp; Sewage Removal in Oakland County, MI</li></ol></nav></div></div>
+        <section class="bg-navy-900 text-white pt-8 pb-14 md:pt-12 md:pb-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-4xl">
+                <h1 class="text-[2.125rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">24/7 Emergency Sewer Backup Cleanup &amp; Sewage Removal in Oakland County, MI</h1>
+                <div class="text-base text-slate-200 mt-5 leading-[1.68] space-y-4 max-w-[65ch]"><p>Dealing with a sewage backup in your basement? Our emergency sewer backup cleanup crews dispatch across Oakland County, MI within 30–45 minutes. We immediately extract contaminated blackwater, apply hospital-grade antimicrobial disinfection, and bill your insurance directly.</p></div>
+                <div class="mt-8"><a href="tel:2488258312" class="cta-call inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-outfit font-bold text-base rounded-md w-full sm:w-auto tabular-nums "><svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg><span>Call (248) 825-8312 — 24/7 Live Emergency Dispatch</span></a></div>
+            </div>
         </div>
     </section>
-    <section class="py-12 px-4">
-        <div class="max-w-4xl mx-auto space-y-6"><h2 class="text-2xl font-outfit font-extrabold text-white">Sewage cleanup and sewer backup in Oakland County</h2>
-<p class="text-sm text-gray-300 leading-relaxed">Sewage cleanup in Oakland County means wastewater that came up a floor drain, a basement toilet, or a laundry standpipe. The line was full, and the lowest opening in the house let it out. That is sewer backup cleanup. Open your city for the local steps and the city's sewer number.</p><figure class="my-8"><picture>
+    <section class="py-14 md:py-16 bg-white px-4">
+        <div class="max-w-4xl mx-auto space-y-5"><h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Sewage cleanup and sewer backup in Oakland County</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Sewage cleanup in Oakland County means wastewater that came up a floor drain, a basement toilet, or a laundry standpipe. The line was full, and the lowest opening in the house let it out. That is sewer backup cleanup. Open your city for the local steps and the city's sewer number.</p><figure class="my-8"><picture>
         <source srcset="/images/person-in-protective-suit-mask-and-goggles-480.webp 480w, /images/person-in-protective-suit-mask-and-goggles-800.webp 800w, /images/person-in-protective-suit-mask-and-goggles.webp 1200w" sizes="(max-width: 768px) 100vw, 640px" type="image/webp">
-        <img src="/images/person-in-protective-suit-mask-and-goggles.webp" alt="Person indoors wearing a white protective suit, mask, and goggles." width="1200" height="1800" class="w-full h-auto max-h-[350px] object-cover rounded-xl border border-slate-800 shadow-lg" loading="lazy" decoding="async">
+        <img src="/images/person-in-protective-suit-mask-and-goggles.webp" alt="Person indoors wearing a white protective suit, mask, and goggles." width="1200" height="1800" class="w-full h-auto max-h-[400px] object-cover rounded-md border border-stone-200" loading="lazy" decoding="async">
     </picture></figure>
-<h2 class="text-2xl font-outfit font-extrabold text-white">Emergency Sewer Backup Cleanup & Sewage Removal in Oakland County</h2>
-<p class="text-sm text-gray-300 leading-relaxed">A sewer backup in Oakland County is a severe biohazard requiring specialized industrial extraction. Our emergency sewage cleanup teams operate 24/7 across Troy, Royal Oak, Birmingham, Berkley, and Clawson, pumping hazardous blackwater, removing saturated building materials, and treating contaminated concrete with EPA-registered biocides.</p>
-<h3 class="text-lg font-outfit font-bold text-white">What the cleanup has to cover</h3>
-<p class="text-sm text-gray-300 leading-relaxed">Treat the water as heavily contaminated. People and pets stay out. A household vac spreads droplets onto stairs and joists. The local crew should say what will be pumped, which porous materials cannot be saved, and how the remaining surfaces will be cleaned. Pumping alone is <a href="/sewage-extraction" class="text-red-400 hover:text-red-300 underline font-medium">sewage extraction</a>. Cleaning what remains is <a href="/basement-sanitization" class="text-red-400 hover:text-red-300 underline font-medium">basement sanitization</a>. If the basement is wet but no drain moved, use <a href="/flooded-basement-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">flooded basement cleanup</a> or <a href="/water-damage-restoration" class="text-red-400 hover:text-red-300 underline font-medium">water damage restoration</a> instead.</p>
-<h2 class="text-2xl font-outfit font-extrabold text-white">The public main and the lateral are different pipes</h2>
-<p class="text-sm text-gray-300 leading-relaxed">In these cities the municipality is generally responsible for the main in the street, and the homeowner is responsible for the private lateral in the yard. Royal Oak states that split directly: the city main is the city's, and the lateral up to and including the connection is the homeowner's. Other cities draw the line in their own documents. The crew should not guess which pipe failed. Call the city number published for that city if the backup looks like it is coming from the main, and call <a href="tel:2488258312" class="text-red-400 font-bold underline">(248) 825-8312</a> if you need a cleanup company inside the house.</p>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Emergency Sewer Backup Cleanup & Sewage Removal in Oakland County</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">A sewer backup in Oakland County is a severe biohazard requiring specialized industrial extraction. Our emergency sewage cleanup teams operate 24/7 across Troy, Royal Oak, Birmingham, Berkley, and Clawson, pumping hazardous blackwater, removing saturated building materials, and treating contaminated concrete with EPA-registered biocides.</p>
+<h3 class="text-base font-outfit font-bold text-ink-900 pt-2">What the cleanup has to cover</h3>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Treat the water as heavily contaminated. People and pets stay out. A household vac spreads droplets onto stairs and joists. The local crew should say what will be pumped, which porous materials cannot be saved, and how the remaining surfaces will be cleaned. Pumping alone is <a href="/sewage-extraction" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage extraction</a>. Cleaning what remains is <a href="/basement-sanitization" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">basement sanitization</a>. If the basement is wet but no drain moved, use <a href="/flooded-basement-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">flooded basement cleanup</a> or <a href="/water-damage-restoration" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">water damage restoration</a> instead.</p>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">The public main and the lateral are different pipes</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">In these cities the municipality is generally responsible for the main in the street, and the homeowner is responsible for the private lateral in the yard. Royal Oak states that split directly: the city main is the city's, and the lateral up to and including the connection is the homeowner's. Other cities draw the line in their own documents. The crew should not guess which pipe failed. Call the city number published for that city if the backup looks like it is coming from the main, and call <a href="tel:2488258312" class="text-emergency-600 hover:text-emergency-700 font-semibold underline underline-offset-2 tabular-nums transition-colors">(248) 825-8312</a> if you need a cleanup company inside the house.</p>
 <figure class="my-8"><picture>
         <source srcset="/images/worker-in-protective-suit-spraying-floor-480.webp 480w, /images/worker-in-protective-suit-spraying-floor-800.webp 800w, /images/worker-in-protective-suit-spraying-floor.webp 1200w" sizes="(max-width: 768px) 100vw, 640px" type="image/webp">
-        <img src="/images/worker-in-protective-suit-spraying-floor.webp" alt="Worker in a white protective suit kneeling and spraying a floor." width="1200" height="801" class="w-full h-auto max-h-[350px] object-cover rounded-xl border border-slate-800 shadow-lg" loading="lazy" decoding="async">
-    </picture></figure><h2 class="text-2xl font-outfit font-extrabold text-white">Written notice, separate from the insurance call</h2>
-<p class="text-sm text-gray-300 leading-relaxed">Michigan law requires written notice to the responsible government agency within 45 days of discovering the damage before compensation for a sewage disposal system event is possible. That notice is not the same phone call as hiring a restoration company, and it is not the same form as an insurance claim. Sewer backup coverage on a homeowners policy is often a separate endorsement. Ask your insurer. The statute, what to photograph, and each city's claim contact are in the <a href="/sewer-backup-claim-guide" class="text-red-400 hover:text-red-300 underline font-medium">sewer backup claim guide</a>. The <a href="/basement-flood-checklist" class="text-red-400 hover:text-red-300 underline font-medium">basement flood checklist</a> is the storm list. The regional pipes are explained on the <a href="/george-w-kuhn-drainage-district" class="text-red-400 hover:text-red-300 underline font-medium">George W. Kuhn Drainage District</a> page.</p>
-<h2 class="text-2xl font-outfit font-extrabold text-white">Why heavy rain shows up in these basements</h2>
-<p class="text-sm text-gray-300 leading-relaxed">The George W. Kuhn Drainage District, formerly Twelve Towns, serves all or part of 14 communities, including Berkley, Birmingham, Clawson, Royal Oak, and Troy. It covers about 24,500 acres upstream of the Red Run Drain, a tributary of the Clinton River. Dry-weather flow goes to the Detroit (GLWA) plant. In wet weather the combined flow is typically more than 93 percent stormwater. The retention treatment basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons and discharges treated flow to the Red Run Drain. In a combined system, sanitary sewage and stormwater share pipes, so a hard rain can fill the pipe and push wastewater toward the lowest drain in a house. Those figures describe the district, not a count of damaged homes in any one city.</p>
-<h3 class="text-lg font-outfit font-bold text-white">Sewage cleanup, by city</h3>
-<p class="text-sm text-gray-300 leading-relaxed">Royal Oak: the Sewer Division maintains about 300 miles of sanitary and storm sewers, and basement-water calls have a published weekday line plus after-hours police dispatch. Start with <a href="/royal-oak-sewer-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">sewage cleanup in Royal Oak, MI</a>, or the <a href="/royal-oak" class="text-red-400 hover:text-red-300 underline font-medium">Royal Oak overview</a>.</p>
-<p class="text-sm text-gray-300 leading-relaxed">Troy: wastewater leaves through three districts, Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Do not describe Troy as fully combined or fully separated. Start with <a href="/troy-sewer-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">sewage cleanup in Troy, MI</a>, or the <a href="/troy" class="text-red-400 hover:text-red-300 underline font-medium">Troy overview</a>.</p>
-<p class="text-sm text-gray-300 leading-relaxed">Birmingham: older areas have combined sewers, the system is gravity, and the city owns no pump or lift stations. Start with <a href="/birmingham-sewer-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">sewage cleanup in Birmingham, MI</a>, or the <a href="/birmingham" class="text-red-400 hover:text-red-300 underline font-medium">Birmingham overview</a>.</p>
-<p class="text-sm text-gray-300 leading-relaxed">Berkley: one combined pipe, gravity, no pumps or valves, with flow toward the Clinton River side rather than the Rouge. Start with <a href="/berkley-sewer-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">sewage cleanup in Berkley, MI</a>, or the <a href="/berkley" class="text-red-400 hover:text-red-300 underline font-medium">Berkley overview</a>.</p>
-<p class="text-sm text-gray-300 leading-relaxed">Clawson: the city sewer page points to the George W. Kuhn basin and the Oakland County Water Resources Commissioner. Start with <a href="/clawson-sewer-cleanup" class="text-red-400 hover:text-red-300 underline font-medium">sewage cleanup in Clawson, MI</a>, or the <a href="/clawson" class="text-red-400 hover:text-red-300 underline font-medium">Clawson overview</a>.</p>
-<h2 class="text-2xl font-outfit font-extrabold text-white">Sources for these local facts</h2><ul class="list-disc list-inside text-sm text-gray-300 space-y-1.5 pl-2"><li><a href="https://cms7files1.revize.com/birmingham/Document_Center/Department/City%20manager/City%20Manager%20Report/Dec%202022/GWK%20Information%202022-12-13.pdf" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Oakland County WRC letter in the Birmingham City Manager report (GWK district, December 2022)</a></li><li><a href="https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Oakland County: George W. Kuhn Retention Treatment Basin</a></li><li><a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Royal Oak Sewer Division</a></li><li><a href="https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Troy City Council agenda item, November 14, 2022</a></li><li><a href="https://www.bhamgov.org/about_birmingham/city_departments/city_manager/risk_management.php" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Birmingham Risk Management FAQ</a></li><li><a href="https://www.berkleymi.gov/public-works/flood-tips-for-residents" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Berkley flood tips</a></li><li><a href="https://www.cityofclawson.com/your_government/dpw_and_engineering/sewer.php" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Clawson sewer page</a></li></ul></div>
+        <img src="/images/worker-in-protective-suit-spraying-floor.webp" alt="Worker in a white protective suit kneeling and spraying a floor." width="1200" height="801" class="w-full h-auto max-h-[400px] object-cover rounded-md border border-stone-200" loading="lazy" decoding="async">
+    </picture></figure><h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Written notice, separate from the insurance call</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Michigan law requires written notice to the responsible government agency within 45 days of discovering the damage before compensation for a sewage disposal system event is possible. That notice is not the same phone call as hiring a restoration company, and it is not the same form as an insurance claim. Sewer backup coverage on a homeowners policy is often a separate endorsement. Ask your insurer. The statute, what to photograph, and each city's claim contact are in the <a href="/sewer-backup-claim-guide" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewer backup claim guide</a>. The <a href="/basement-flood-checklist" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">basement flood checklist</a> is the storm list. The regional pipes are explained on the <a href="/george-w-kuhn-drainage-district" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">George W. Kuhn Drainage District</a> page.</p>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Why heavy rain shows up in these basements</h2>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">The George W. Kuhn Drainage District, formerly Twelve Towns, serves all or part of 14 communities, including Berkley, Birmingham, Clawson, Royal Oak, and Troy. It covers about 24,500 acres upstream of the Red Run Drain, a tributary of the Clinton River. Dry-weather flow goes to the Detroit (GLWA) plant. In wet weather the combined flow is typically more than 93 percent stormwater. The retention treatment basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons and discharges treated flow to the Red Run Drain. In a combined system, sanitary sewage and stormwater share pipes, so a hard rain can fill the pipe and push wastewater toward the lowest drain in a house. Those figures describe the district, not a count of damaged homes in any one city.</p>
+<h3 class="text-base font-outfit font-bold text-ink-900 pt-2">Sewage cleanup, by city</h3>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Royal Oak: the Sewer Division maintains about 300 miles of sanitary and storm sewers, and basement-water calls have a published weekday line plus after-hours police dispatch. Start with <a href="/royal-oak-sewer-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage cleanup in Royal Oak, MI</a>, or the <a href="/royal-oak" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Royal Oak overview</a>.</p>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Troy: wastewater leaves through three districts, Evergreen-Farmington, Oakland-Troy, and George W. Kuhn. Do not describe Troy as fully combined or fully separated. Start with <a href="/troy-sewer-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage cleanup in Troy, MI</a>, or the <a href="/troy" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Troy overview</a>.</p>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Birmingham: older areas have combined sewers, the system is gravity, and the city owns no pump or lift stations. Start with <a href="/birmingham-sewer-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage cleanup in Birmingham, MI</a>, or the <a href="/birmingham" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Birmingham overview</a>.</p>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Berkley: one combined pipe, gravity, no pumps or valves, with flow toward the Clinton River side rather than the Rouge. Start with <a href="/berkley-sewer-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage cleanup in Berkley, MI</a>, or the <a href="/berkley" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Berkley overview</a>.</p>
+<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">Clawson: the city sewer page points to the George W. Kuhn basin and the Oakland County Water Resources Commissioner. Start with <a href="/clawson-sewer-cleanup" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewage cleanup in Clawson, MI</a>, or the <a href="/clawson" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Clawson overview</a>.</p>
+<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">Sources for these local facts</h2><ul class="list-disc pl-5 text-base text-ink-700 leading-[1.68] space-y-2 max-w-[65ch]"><li><a href="https://cms7files1.revize.com/birmingham/Document_Center/Department/City%20manager/City%20Manager%20Report/Dec%202022/GWK%20Information%202022-12-13.pdf" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Oakland County WRC letter in the Birmingham City Manager report (GWK district, December 2022)</a></li><li><a href="https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Oakland County: George W. Kuhn Retention Treatment Basin</a></li><li><a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Royal Oak Sewer Division</a></li><li><a href="https://apps.troymi.gov/Meetings/Meetings/DownloadPDF/5548482" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Troy City Council agenda item, November 14, 2022</a></li><li><a href="https://www.bhamgov.org/about_birmingham/city_departments/city_manager/risk_management.php" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Birmingham Risk Management FAQ</a></li><li><a href="https://www.berkleymi.gov/public-works/flood-tips-for-residents" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Berkley flood tips</a></li><li><a href="https://www.cityofclawson.com/your_government/dpw_and_engineering/sewer.php" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Clawson sewer page</a></li></ul></div>
     </section>
-    <section class="py-12 bg-slate-950 px-4 border-t border-b border-slate-800">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-sm"><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">Direct Insurance Billing</span>
-                <span class="text-xs text-gray-300">We document moisture levels, photograph affected materials, and bill your homeowner&#x27;s insurance directly to minimize out-of-pocket costs.</span>
-            </div>
-        </div><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">30–45 Min Emergency Dispatch</span>
-                <span class="text-xs text-gray-300">Dispatched certified local response teams arrive fast with commercial truck-mounted extraction equipment.</span>
-            </div>
-        </div><div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">100% Free On-Site Estimates</span>
-                <span class="text-xs text-gray-300">Get upfront written scope and pricing before any water damage or sewage cleanup work begins.</span>
-            </div>
+    <section class="py-10 bg-stone-50 px-4 border-y border-stone-200">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-stone-200"><div class=" space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">Direct Insurance Billing</p>
+                <p class="text-sm text-ink-600 leading-relaxed">We document moisture levels, photograph affected materials, and bill your homeowner&#x27;s insurance directly to minimize out-of-pocket costs.</p>
+        </div><div class="md:pl-8 space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">30–45 Min Emergency Dispatch</p>
+                <p class="text-sm text-ink-600 leading-relaxed">Dispatched certified local response teams arrive fast with commercial truck-mounted extraction equipment.</p>
+        </div><div class="md:pl-8 space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">100% Free On-Site Estimates</p>
+                <p class="text-sm text-ink-600 leading-relaxed">Get upfront written scope and pricing before any water damage or sewage cleanup work begins.</p>
         </div></div>
     </section>
     
-    <section id="faq" class="py-16 bg-slate-900 px-4">
+    <section id="faq" class="py-16 md:py-20 bg-white px-4 border-t border-stone-200">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-2xl font-outfit font-extrabold text-white text-center mb-10">Questions</h2>
-            <div class="space-y-4"><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-6">Questions</h2>
+            <div class="border-t border-stone-200"><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>What counts as a sewer backup?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Wastewater that came up a floor drain, a basement toilet, or a laundry standpipe because the line was full. Storm water that never touched a drain is flooded basement cleanup.</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Wastewater that came up a floor drain, a basement toilet, or a laundry standpipe because the line was full. Storm water that never touched a drain is flooded basement cleanup.</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Who fixes the public main?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">The city that owns it. Royal Oak, for example, says the city is responsible for the main and the homeowner for the lateral through the connection. Call the city number for that city. Call (248) 825-8312 for a cleanup company inside the house. (Source: <a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">City of Royal Oak Sewer Division</a>)</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">The city that owns it. Royal Oak, for example, says the city is responsible for the main and the homeowner for the lateral through the connection. Call the city number for that city. Call (248) 825-8312 for a cleanup company inside the house. (Source: <a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">City of Royal Oak Sewer Division</a>)</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>How long do I have to notify a city?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">Michigan law requires written notice within 45 days of discovering the damage before compensation for a sewage disposal event is possible. Include your name, address, and phone, the property address, the discovery date, and a brief description. You send that letter. The claim guide lists each city&#x27;s contact. (Source: <a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-691-1419" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Michigan Legislature, MCL 691.1419</a>)</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">Michigan law requires written notice within 45 days of discovering the damage before compensation for a sewage disposal event is possible. Include your name, address, and phone, the property address, the discovery date, and a brief description. You send that letter. The claim guide lists each city&#x27;s contact. (Source: <a href="https://www.legislature.mi.gov/Laws/MCL?objectName=mcl-691-1419" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Michigan Legislature, MCL 691.1419</a>)</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Why does heavy rain show up in Oakland County basements?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">In a combined system, sanitary sewage and stormwater share pipes. The George W. Kuhn district&#x27;s wet-weather flow is typically more than 93 percent stormwater. The retention basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons. Those figures describe the district, not a single house. (Source: <a href="https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">Oakland County Water Resources Commissioner, George W. Kuhn Retention Treatment Basin</a>)</div>
-        </details><details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">In a combined system, sanitary sewage and stormwater share pipes. The George W. Kuhn district&#x27;s wet-weather flow is typically more than 93 percent stormwater. The retention basin under the I-75 overpass at 12 Mile Road in Madison Heights can hold and treat 150 million gallons. Those figures describe the district, not a single house. (Source: <a href="https://www.oaklandcountymi.gov/government/water-resources-commissioner/wastewater/facilities/george-w-khun-rtb" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">Oakland County Water Resources Commissioner, George W. Kuhn Retention Treatment Basin</a>)</div>
+        </details><details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>Is a sewer backup my pipe or the city&#x27;s?</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">It depends where the blockage is. The city generally handles the main in the street and the homeowner the lateral in the yard; Royal Oak says the homeowner&#x27;s part runs up to and including the connection. If water is still coming in, call your city&#x27;s sewer number so it can check the main. (Source: <a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">City of Royal Oak Sewer Division</a>)</div>
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">It depends where the blockage is. The city generally handles the main in the street and the homeowner the lateral in the yard; Royal Oak says the homeowner&#x27;s part runs up to and including the connection. If water is still coming in, call your city&#x27;s sewer number so it can check the main. (Source: <a href="https://www.romi.gov/384/Sewer-Division" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">City of Royal Oak Sewer Division</a>)</div>
         </details></div>
         </div>
     </section>
     
     </main>
-    <footer class="bg-slate-950 text-gray-300 py-10 text-xs border-t border-slate-800">
+    <footer class="bg-navy-900 text-slate-300 py-14 border-t border-navy-800">
         <div class="max-w-6xl mx-auto px-4 text-left">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
                 <nav aria-label="Footer services">
-                    <p class="text-white font-bold mb-3">Services</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/services" class="hover:text-white transition-colors">All services</a></li><li><a href="/water-damage-restoration" class="hover:text-white transition-colors">Water Damage Restoration</a></li><li><a href="/sewer-backup-cleanup" class="hover:text-white transition-colors">Sewer Backup Cleanup</a></li><li><a href="/sewage-extraction" class="hover:text-white transition-colors">Sewage Extraction</a></li><li><a href="/flooded-basement-cleanup" class="hover:text-white transition-colors">Flooded Basement Cleanup</a></li><li><a href="/sump-pump-repair" class="hover:text-white transition-colors">Sump Pump Repair</a></li><li><a href="/basement-sanitization" class="hover:text-white transition-colors">Basement Sanitization</a></li></ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Services</p>
+                    <ul class="space-y-2.5"><li><a href="/services" class="text-slate-300 hover:text-white transition-colors">All services</a></li><li><a href="/water-damage-restoration" class="text-slate-300 hover:text-white transition-colors">Water Damage Restoration</a></li><li><a href="/sewer-backup-cleanup" class="text-slate-300 hover:text-white transition-colors">Sewer Backup Cleanup</a></li><li><a href="/sewage-extraction" class="text-slate-300 hover:text-white transition-colors">Sewage Extraction</a></li><li><a href="/flooded-basement-cleanup" class="text-slate-300 hover:text-white transition-colors">Flooded Basement Cleanup</a></li><li><a href="/sump-pump-repair" class="text-slate-300 hover:text-white transition-colors">Sump Pump Repair</a></li><li><a href="/basement-sanitization" class="text-slate-300 hover:text-white transition-colors">Basement Sanitization</a></li></ul>
                 </nav>
                 <nav aria-label="Footer service areas">
-                    <p class="text-white font-bold mb-3">Service areas</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/royal-oak" class="hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="hover:text-white transition-colors">Clawson</a></li></ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Service areas</p>
+                    <ul class="space-y-2.5"><li><a href="/royal-oak" class="text-slate-300 hover:text-white transition-colors">Royal Oak</a></li><li><a href="/troy" class="text-slate-300 hover:text-white transition-colors">Troy</a></li><li><a href="/birmingham" class="text-slate-300 hover:text-white transition-colors">Birmingham</a></li><li><a href="/berkley" class="text-slate-300 hover:text-white transition-colors">Berkley</a></li><li><a href="/clawson" class="text-slate-300 hover:text-white transition-colors">Clawson</a></li></ul>
                 </nav>
-                <div>
-                <nav aria-label="Footer homeowner resources" class="mb-6">
-                    <p class="text-white font-bold mb-3">Homeowner resources</p>
-                    <ul class="space-y-2 text-gray-300"><li><a href="/sewer-backup-claim-guide" class="hover:text-white transition-colors">Sewer backup claim guide (45-day notice)</a></li><li><a href="/george-w-kuhn-drainage-district" class="hover:text-white transition-colors">George W. Kuhn Drainage District</a></li><li><a href="/basement-flood-checklist" class="hover:text-white transition-colors">Printable basement flood checklist</a></li></ul>
+                <nav aria-label="Footer homeowner resources">
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Homeowner resources</p>
+                    <ul class="space-y-2.5"><li><a href="/sewer-backup-claim-guide" class="text-slate-300 hover:text-white transition-colors">Sewer backup claim guide (45-day notice)</a></li><li><a href="/george-w-kuhn-drainage-district" class="text-slate-300 hover:text-white transition-colors">George W. Kuhn Drainage District</a></li><li><a href="/basement-flood-checklist" class="text-slate-300 hover:text-white transition-colors">Printable basement flood checklist</a></li></ul>
                 </nav>
                 <nav aria-label="Footer company">
-                    <p class="text-white font-bold mb-3">Company</p>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-                        <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
-                        <li><a href="/privacy" class="hover:text-white transition-colors">Privacy</a></li>
-                        <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
-                        <li><a href="tel:2488258312" class="hover:text-white transition-colors">Call (248) 825-8312</a></li>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Company</p>
+                    <ul class="space-y-2.5">
+                        <li><a href="/about" class="text-slate-300 hover:text-white transition-colors">About</a></li>
+                        <li><a href="/contact" class="text-slate-300 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="/privacy" class="text-slate-300 hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="/terms" class="text-slate-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="tel:2488258312" class="text-white font-semibold hover:text-slate-200 tabular-nums transition-colors">Call (248) 825-8312</a></li>
                     </ul>
                 </nav>
-                </div>
             </div>
-            <div class="mt-8 border-t border-slate-800 pt-6 space-y-3 leading-relaxed text-gray-300">
+            <div class="mt-12 border-t border-white/12 pt-8 space-y-3 text-sm leading-relaxed text-slate-300">
                 <p>Oakland Sewer Pros is a free service to assist homeowners in connecting with local service providers. All contractors/providers are independent and Oakland Sewer Pros does not warrant or guarantee any work performed. It is the responsibility of the homeowner to verify that the hired contractor furnishes the necessary license and insurance required for the work being performed. All persons depicted in a photo or video are actors or models and not contractors listed on Oakland Sewer Pros.</p>
                 <p>Same-day and 24/7 emergency services are subject to provider participation, location, technician availability, and demand. Availability is not guaranteed and may vary by market and appointment capacity.</p>
-                <p>&copy; 2026 Oakland Sewer Pros. All rights reserved.</p>
+                <p class="text-slate-400 pt-2">&copy; 2026 Oakland Sewer Pros. All rights reserved.</p>
             </div>
         </div>
     </footer>
+    <script>
+        (function(){var h=document.getElementById('site-header');if(!h)return;var u=function(){h.classList.toggle('is-scrolled',window.scrollY>8);};window.addEventListener('scroll',u,{passive:true});u();})();
+    </script>
 </body>
 </html>

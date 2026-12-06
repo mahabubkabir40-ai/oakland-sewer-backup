@@ -56,15 +56,18 @@ RESOURCE_LINKS = [
 ]
 
 PULSE_CSS = """
-        .pulse-btn { animation: pulse-danger 2.2s infinite; }
-        @keyframes pulse-danger {
-            0% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0.75); }
-            70% { box-shadow: 0 0 0 15px rgba(220, 38, 38, 0); }
-            100% { box-shadow: 0 0 0 0 rgba(220, 38, 38, 0); }
-        }
         details summary::-webkit-details-marker { display: none; }
         summary { list-style: none; }
 """
+
+_PHONE_SVG = (
+    '<svg class="w-4 h-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" '
+    'viewBox="0 0 24 24" aria-hidden="true">'
+    '<path stroke-linecap="round" stroke-linejoin="round" '
+    'd="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98'
+    'a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 '
+    '01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>'
+)
 
 
 def esc(value):
@@ -74,27 +77,27 @@ def esc(value):
 def a(href, text):
     external = ' target="_blank" rel="noopener noreferrer"' if href.startswith("http://") or href.startswith("https://") else ""
     return (
-        f'<a href="{esc(href)}"{external} class="text-red-400 hover:text-red-300 underline font-medium">'
+        f'<a href="{esc(href)}"{external} class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">'
         f"{text}</a>"
     )
 
 
 def h2(text):
-    return f'<h2 class="text-2xl font-outfit font-extrabold text-white">{text}</h2>'
+    return f'<h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 pt-4">{text}</h2>'
 
 
 def h3(text):
-    return f'<h3 class="text-lg font-outfit font-bold text-white">{text}</h3>'
+    return f'<h3 class="text-base font-outfit font-bold text-ink-900 pt-2">{text}</h3>'
 
 
 def p(inner):
-    return f'<p class="text-sm text-gray-300 leading-relaxed">{inner}</p>'
+    return f'<p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">{inner}</p>'
 
 
 def ul(items):
     lis = "".join(f"<li>{item}</li>" for item in items)
     return (
-        '<ul class="list-disc list-inside text-sm text-gray-300 space-y-1.5 pl-2">'
+        '<ul class="list-disc pl-5 text-base text-ink-700 leading-[1.68] space-y-2 max-w-[65ch]">'
         f"{lis}</ul>"
     )
 
@@ -102,26 +105,26 @@ def ul(items):
 def ol(items):
     lis = "".join(f"<li>{item}</li>" for item in items)
     return (
-        '<ol class="list-decimal list-inside text-sm text-gray-200 space-y-2">'
+        '<ol class="list-decimal pl-5 text-base text-ink-700 leading-[1.68] space-y-2.5 max-w-[65ch]">'
         f"{lis}</ol>"
     )
 
 
 def callout(title, inner):
-    return f"""<div class="bg-red-950/40 border border-red-500/30 p-5 rounded-xl space-y-3">
-        <h3 class="text-base font-outfit font-extrabold text-red-300">{title}</h3>
+    return f"""<div class="bg-stone-50 border-l-4 border-emergency-600 p-6 rounded-r-md space-y-3 my-6">
+        <h3 class="text-base font-outfit font-bold text-ink-900">{title}</h3>
         {inner}
     </div>"""
 
 
 def note(inner):
     return (
-        '<p class="text-sm text-gray-300 leading-relaxed italic border-l-2 border-red-600 pl-3 '
-        f'bg-slate-950/20 py-2">{inner}</p>'
+        '<p class="text-base text-ink-600 leading-[1.68] border-l-2 border-stone-300 pl-4 '
+        f'py-1 max-w-[65ch]">{inner}</p>'
     )
 
 
-def picture(src, alt, width, height, eager=False, css="w-full h-auto max-h-[350px] object-cover rounded-xl border border-slate-800 shadow-lg"):
+def picture(src, alt, width, height, eager=False, css="w-full h-auto max-h-[400px] object-cover rounded-md border border-stone-200"):
     webp = src if src.endswith(".webp") else src.rsplit(".", 1)[0] + ".webp"
     loading = "eager" if eager else "lazy"
     priority = ' fetchpriority="high"' if eager else ""
@@ -194,7 +197,7 @@ def spread_article(article_html, images):
     return body, third
 
 
-def phone_link(label=None, css="text-red-400 font-bold underline"):
+def phone_link(label=None, css="text-emergency-600 hover:text-emergency-700 font-semibold underline underline-offset-2 tabular-nums transition-colors"):
     text = label or PHONE_DISPLAY
     return f'<a href="tel:{PHONE_TEL}" class="{css}">{esc(text)}</a>'
 
@@ -229,7 +232,7 @@ def breadcrumbs(crumbs):
     for i, (label, href) in enumerate(crumbs, start=1):
         if href:
             items_html.append(
-                f'<li><a href="{esc(href)}" class="text-red-400 hover:text-red-300 underline">{esc(label)}</a></li>'
+                f'<li><a href="{esc(href)}" class="text-slate-300 hover:text-white underline underline-offset-2 transition-colors">{esc(label)}</a></li>'
             )
             schema_items.append({
                 "@type": "ListItem",
@@ -238,17 +241,17 @@ def breadcrumbs(crumbs):
                 "item": DOMAIN + href if href.startswith("/") else href,
             })
         else:
-            items_html.append(f'<li aria-current="page" class="text-gray-200">{esc(label)}</li>')
+            items_html.append(f'<li aria-current="page" class="text-white font-medium">{esc(label)}</li>')
             schema_items.append({
                 "@type": "ListItem",
                 "position": i,
                 "name": label,
             })
         if i != len(crumbs):
-            items_html.append('<li aria-hidden="true" class="text-gray-500">/</li>')
+            items_html.append('<li aria-hidden="true" class="text-slate-500">/</li>')
     html_nav = (
-        '<nav aria-label="Breadcrumb" class="mb-6">'
-        '<ol class="flex flex-wrap items-center gap-2 text-xs text-gray-300">'
+        '<nav aria-label="Breadcrumb">'
+        '<ol class="flex flex-wrap items-center gap-2 text-sm text-slate-300">'
         + "".join(items_html)
         + "</ol></nav>"
     )
@@ -313,7 +316,7 @@ def render_faq_text(text):
         label, url = match.group(1), match.group(2)
         external = ' target="_blank" rel="noopener noreferrer"' if url.startswith("http://") or url.startswith("https://") else ' rel="noopener"'
         parts.append(
-            f'<a href="{esc(url)}"{external} class="text-red-400 hover:text-red-300 underline font-medium">{esc(label)}</a>'
+            f'<a href="{esc(url)}"{external} class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">{esc(label)}</a>'
         )
         last = match.end()
     parts.append(esc(text[last:]))
@@ -382,19 +385,19 @@ def article_schema(headline, description, url_path, date_published, date_modifie
 def faq_html(faqs, heading):
     blocks = []
     for question, answer in faqs:
-        blocks.append(f"""<details class="group border border-slate-800 rounded-xl bg-slate-950/40 overflow-hidden">
-            <summary class="flex items-center justify-between p-5 text-white font-outfit font-bold text-base cursor-pointer hover:bg-slate-900/50 transition-colors">
+        blocks.append(f"""<details class="group border-b border-stone-200">
+            <summary class="flex items-center justify-between gap-4 py-5 text-ink-900 font-outfit font-bold text-base cursor-pointer hover:text-emergency-600 transition-colors">
                 <span>{esc(question)}</span>
-                <span class="transition group-open:rotate-180 text-red-400 font-bold shrink-0 ml-4" aria-hidden="true">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <span class="faq-chevron text-ink-600 group-hover:text-emergency-600 shrink-0" aria-hidden="true">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
                 </span>
             </summary>
-            <div class="p-5 border-t border-slate-800/60 text-sm text-gray-300 leading-relaxed bg-slate-950/20">{render_faq_text(answer)}</div>
+            <div class="pb-5 pr-8 text-base text-ink-700 leading-[1.68] max-w-[65ch]">{render_faq_text(answer)}</div>
         </details>""")
-    return f"""<section id="faq" class="py-16 bg-slate-900 px-4">
+    return f"""<section id="faq" class="py-16 md:py-20 bg-white px-4 border-t border-stone-200">
         <div class="max-w-3xl mx-auto">
-            <h2 class="text-2xl font-outfit font-extrabold text-white text-center mb-10">{esc(heading)}</h2>
-            <div class="space-y-4">{''.join(blocks)}</div>
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-6">{esc(heading)}</h2>
+            <div class="border-t border-stone-200">{''.join(blocks)}</div>
         </div>
     </section>"""
 
@@ -406,15 +409,14 @@ def trust_row():
         ("100% Free On-Site Estimates", "Get upfront written scope and pricing before any water damage or sewage cleanup work begins."),
     ]
     inner = []
-    for title, text in cells:
-        inner.append(f"""<div class="flex items-start gap-3">
-            <div>
-                <span class="block text-white font-bold">{esc(title)}</span>
-                <span class="text-xs text-gray-300">{esc(text)}</span>
-            </div>
+    for i, (title, text) in enumerate(cells):
+        pad = "md:pl-8" if i > 0 else ""
+        inner.append(f"""<div class="{pad} space-y-1.5">
+                <p class="text-base font-outfit font-bold text-ink-900">{esc(title)}</p>
+                <p class="text-sm text-ink-600 leading-relaxed">{esc(text)}</p>
         </div>""")
-    return f"""<section class="py-12 bg-slate-950 px-4 border-t border-b border-slate-800">
-        <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-6 text-sm">{''.join(inner)}</div>
+    return f"""<section class="py-10 bg-stone-50 px-4 border-y border-stone-200">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-0 md:divide-x md:divide-stone-200">{''.join(inner)}</div>
     </section>"""
 
 
@@ -429,18 +431,20 @@ def sidebar(city_slug, active_slug):
         text = f"{esc(label)} in {esc(name)}" if not shorten or slug == "sewer-cleanup" else esc(label)
         if current:
             links.append(
-                f'<a href="{href}" aria-current="page" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-emergency-600/10 border-emergency-600/30 text-red-400">{text}</a>'
+                f'<a href="{href}" aria-current="page" class="block px-3.5 py-2.5 text-sm font-semibold text-ink-900 bg-white border-l-2 border-emergency-600 rounded-r-md">{text}</a>'
             )
         else:
             links.append(
-                f'<a href="{href}" class="px-4 py-2.5 rounded-lg border text-sm text-left font-semibold bg-slate-900 border-slate-800 text-gray-300 hover:border-red-500/30 hover:text-white">{text}</a>'
+                f'<a href="{href}" class="block px-3.5 py-2.5 text-sm font-medium text-ink-700 hover:text-ink-900 hover:bg-white/80 border-l-2 border-transparent hover:border-stone-300 rounded-r-md transition-colors">{text}</a>'
             )
     heading = "Related services" if shorten else f"Services in {esc(name)}"
     area = "City overview" if shorten else f"{esc(name)} service area"
-    return f"""<nav aria-label="{heading}" class="lg:col-span-4 bg-slate-950/80 border border-slate-800 p-6 rounded-2xl space-y-4">
-        <p class="text-lg font-outfit font-extrabold text-white border-b border-slate-800 pb-3">{heading}</p>
-        <div class="flex flex-col gap-2">{''.join(links)}</div>
-        <a href="/{city_slug}" class="block text-sm text-red-400 hover:text-red-300 underline">{area}</a>
+    return f"""<nav aria-label="{heading}" class="lg:col-span-4 lg:sticky lg:top-24 bg-stone-50 border border-stone-200 p-6 rounded-md space-y-4">
+        <p class="text-base font-outfit font-bold text-ink-900 border-b border-stone-200 pb-3">{heading}</p>
+        <div class="flex flex-col gap-1">{''.join(links)}</div>
+        <div class="pt-3 border-t border-stone-200">
+            <a href="/{city_slug}" class="inline-block text-sm text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">{area}</a>
+        </div>
     </nav>"""
 
 
@@ -457,61 +461,63 @@ def nearby_section(service_slug, label, current_city):
         links = [a(city_service_href(slug, service_slug), f"{label[:1].lower() + label[1:]} in {city_name(slug)}") for slug in others]
         joined = ", ".join(links[:-1]) + " or " + links[-1]
         sentence = f"Same problem, different city? See {joined}."
-    return f"""<div class="border-t border-slate-800/60 pt-6 mt-6">
-        <h2 class="text-lg font-outfit font-bold text-white mb-3">{esc(label)} in nearby cities</h2>
-        <p class="text-sm text-gray-300 leading-relaxed">{sentence}</p>
+    return f"""<div class="border-t border-stone-200 pt-6 mt-8">
+        <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">{esc(label)} in nearby cities</h2>
+        <p class="text-base text-ink-700 leading-[1.68] max-w-[65ch]">{sentence}</p>
     </div>"""
 
 
 def _menu_links():
     service_links = "".join(
-        f'<a href="{href}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900" role="menuitem">{esc(label)}</a>'
+        f'<a href="{href}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors" role="menuitem">{esc(label)}</a>'
         for href, label in SERVICE_HUBS
     )
     city_links = "".join(
-        f'<a href="/{slug}" class="block px-4 py-2.5 text-sm text-gray-300 hover:text-white hover:bg-slate-900">{esc(name)}</a>'
+        f'<a href="/{slug}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(name)}</a>'
         for slug, name in CITIES
     )
     mobile_services = "".join(
-        f'<a href="{href}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">{esc(label)}</a>'
+        f'<a href="{href}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(label)}</a>'
         for href, label in SERVICE_HUBS
     )
     mobile_cities = "".join(
-        f'<a href="/{slug}" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">{esc(name)}</a>'
+        f'<a href="/{slug}" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50 transition-colors">{esc(name)}</a>'
         for slug, name in CITIES
     )
-    desktop = f"""<nav class="hidden md:flex items-center gap-6 text-sm font-medium" aria-label="Primary">
+    desktop = f"""<nav class="hidden md:flex items-center gap-7 text-sm font-medium" aria-label="Primary">
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Services</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-64 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50" role="menu">
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-64 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50" role="menu">
                 {service_links}
             </div>
         </div>
         <div class="relative group py-2">
-            <button type="button" class="text-gray-300 group-hover:text-white transition-colors flex items-center gap-1" aria-haspopup="true">
+            <button type="button" class="text-slate-200 group-hover:text-white transition-colors flex items-center gap-1.5 cursor-pointer" aria-haspopup="true">
                 <span>Service Areas</span>
-                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                <svg class="w-3.5 h-3.5 opacity-80" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7"></path></svg>
             </button>
-            <div class="absolute left-0 mt-2 w-48 bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 z-50">
+            <div class="nav-dropdown absolute left-0 mt-1.5 w-48 bg-white border border-stone-200 rounded-md py-1.5 shadow-xl z-50">
                 {city_links}
             </div>
         </div>
-        <a href="/about" class="text-gray-300 hover:text-white transition-colors">About</a>
-        <a href="/contact" class="text-gray-300 hover:text-white transition-colors">Contact</a>
+        <a href="/about" class="text-slate-200 hover:text-white transition-colors">About</a>
+        <a href="/contact" class="text-slate-200 hover:text-white transition-colors">Contact</a>
     </nav>"""
     mobile = f"""<details class="md:hidden relative">
-        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-slate-800 rounded-lg">Menu</summary>
-        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-slate-950 border border-slate-800 rounded-xl py-2 shadow-2xl z-50">
-            <p class="px-4 pt-2 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Services</p>
+        <summary class="cursor-pointer px-3 py-2 text-sm font-semibold text-white border border-white/25 rounded-md hover:border-white/40 transition-colors">Menu</summary>
+        <div class="absolute right-0 mt-2 w-64 max-h-96 overflow-y-auto bg-white border border-stone-200 rounded-md py-2 shadow-xl z-50">
+            <p class="px-4 pt-2 pb-1 text-sm font-outfit font-bold text-ink-900">Services</p>
             {mobile_services}
-            <p class="px-4 pt-3 pb-1 text-xs font-bold uppercase tracking-wider text-gray-400">Service areas</p>
+            <p class="px-4 pt-3 pb-1 text-sm font-outfit font-bold text-ink-900 border-t border-stone-200 mt-1">Service areas</p>
             {mobile_cities}
-            <a href="/about" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">About</a>
-            <a href="/contact" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Contact</a>
-            <a href="/privacy" class="block px-4 py-2 text-sm text-gray-300 hover:text-white hover:bg-slate-900">Privacy</a>
+            <div class="border-t border-stone-200 mt-1 pt-1">
+                <a href="/about" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">About</a>
+                <a href="/contact" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Contact</a>
+                <a href="/privacy" class="block px-4 py-2 text-sm text-ink-700 hover:text-ink-900 hover:bg-stone-50">Privacy</a>
+            </div>
         </div>
     </details>"""
     return desktop, mobile
@@ -519,23 +525,20 @@ def _menu_links():
 
 def header():
     desktop, mobile = _menu_links()
-    return f"""<a href="tel:{PHONE_TEL}" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3 px-4 text-center font-outfit font-extrabold text-xs sm:text-sm uppercase tracking-wider shadow-xl border-t border-red-500 md:hidden block pulse-btn" aria-label="EMERGENCY CALL: {PHONE_DISPLAY} (24/7 DISPATCH)">
-        <span class="flex items-center justify-center gap-2">🚨 EMERGENCY CALL: {PHONE_DISPLAY} (24/7 DISPATCH)</span>
+    return f"""<a href="tel:{PHONE_TEL}" class="fixed bottom-0 left-0 right-0 z-50 bg-emergency-600 hover:bg-emergency-700 text-white py-3.5 px-4 text-center font-outfit font-bold text-sm shadow-lg border-t border-emergency-700 md:hidden block transition-colors" aria-label="Emergency call: {PHONE_DISPLAY} (24/7 dispatch)">
+        <span class="flex items-center justify-center gap-2 tabular-nums">{_PHONE_SVG}<span>Emergency call: {PHONE_DISPLAY} (24/7 dispatch)</span></span>
     </a>
-    <header class="bg-slate-950/80 backdrop-blur-md border-b border-slate-800 sticky top-0 z-40">
-        <div class="max-w-6xl mx-auto px-4 h-20 flex items-center justify-between gap-3">
-            <a href="/" class="flex items-center gap-2 shrink-0" aria-label="OAKLAND SEWER PROS home">
-                <div class="p-2 bg-emergency-600 rounded-lg text-white font-bold text-lg font-outfit">OS</div>
-                <div class="leading-tight">
-                    <span class="block text-white font-extrabold text-base sm:text-lg tracking-tight font-outfit">OAKLAND SEWER</span>
-                    <span class="block text-xs font-semibold tracking-wider text-red-500 uppercase">PROS</span>
-                </div>
+    <header id="site-header" class="site-header sticky top-0 z-40">
+        <div class="max-w-6xl mx-auto px-4 h-[72px] flex items-center justify-between gap-4">
+            <a href="/" class="flex items-center gap-3 shrink-0 group" aria-label="Oakland Sewer Pros home">
+                <span class="w-1 h-7 bg-emergency-600 rounded-xs shrink-0" aria-hidden="true"></span>
+                <span class="text-white font-outfit font-extrabold text-xl sm:text-[1.375rem] tracking-[-0.03em] leading-none">Oakland Sewer Pros</span>
             </a>
             {desktop}
-            <div class="flex items-center gap-2">
+            <div class="flex items-center gap-2.5 shrink-0">
                 {mobile}
-                <a href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}" class="flex items-center justify-center gap-2 p-2.5 sm:px-4 sm:py-2 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-sm rounded-lg transition-colors shadow-lg">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.94.725l.548 2.2a1 1 0 01-.321.988l-1.305.98a10.582 10.582 0 004.872 4.872l.98-1.305a1 1 0 01.988-.321l2.2.548a1 1 0 01.725.94V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"></path></svg>
+                <a href="tel:{PHONE_TEL}" aria-label="Call {PHONE_DISPLAY}" class="cta-call flex items-center justify-center gap-2 px-3.5 py-2 sm:px-4 sm:py-2.5 bg-emergency-600 hover:bg-emergency-700 text-white font-semibold text-sm rounded-md tabular-nums">
+                    {_PHONE_SVG}
                     <span class="hidden sm:inline">{PHONE_DISPLAY}</span>
                 </a>
             </div>
@@ -545,49 +548,47 @@ def header():
 
 def footer():
     services = "".join(
-        f'<li><a href="{href}" class="hover:text-white transition-colors">{esc(label)}</a></li>'
+        f'<li><a href="{href}" class="text-slate-300 hover:text-white transition-colors">{esc(label)}</a></li>'
         for href, label in SERVICE_HUBS
     )
     cities = "".join(
-        f'<li><a href="/{slug}" class="hover:text-white transition-colors">{esc(name)}</a></li>'
+        f'<li><a href="/{slug}" class="text-slate-300 hover:text-white transition-colors">{esc(name)}</a></li>'
         for slug, name in CITIES
     )
     resources = "".join(
-        f'<li><a href="{href}" class="hover:text-white transition-colors">{esc(label)}</a></li>'
+        f'<li><a href="{href}" class="text-slate-300 hover:text-white transition-colors">{esc(label)}</a></li>'
         for href, label in RESOURCE_LINKS
     )
-    return f"""<footer class="bg-slate-950 text-gray-300 py-10 text-xs border-t border-slate-800">
+    return f"""<footer class="bg-navy-900 text-slate-300 py-14 border-t border-navy-800">
         <div class="max-w-6xl mx-auto px-4 text-left">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-sm">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-10 text-sm">
                 <nav aria-label="Footer services">
-                    <p class="text-white font-bold mb-3">Services</p>
-                    <ul class="space-y-2 text-gray-300">{services}</ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Services</p>
+                    <ul class="space-y-2.5">{services}</ul>
                 </nav>
                 <nav aria-label="Footer service areas">
-                    <p class="text-white font-bold mb-3">Service areas</p>
-                    <ul class="space-y-2 text-gray-300">{cities}</ul>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Service areas</p>
+                    <ul class="space-y-2.5">{cities}</ul>
                 </nav>
-                <div>
-                <nav aria-label="Footer homeowner resources" class="mb-6">
-                    <p class="text-white font-bold mb-3">Homeowner resources</p>
-                    <ul class="space-y-2 text-gray-300">{resources}</ul>
+                <nav aria-label="Footer homeowner resources">
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Homeowner resources</p>
+                    <ul class="space-y-2.5">{resources}</ul>
                 </nav>
                 <nav aria-label="Footer company">
-                    <p class="text-white font-bold mb-3">Company</p>
-                    <ul class="space-y-2 text-gray-300">
-                        <li><a href="/about" class="hover:text-white transition-colors">About</a></li>
-                        <li><a href="/contact" class="hover:text-white transition-colors">Contact</a></li>
-                        <li><a href="/privacy" class="hover:text-white transition-colors">Privacy</a></li>
-                        <li><a href="/terms" class="hover:text-white transition-colors">Terms of Service</a></li>
-                        <li><a href="tel:{PHONE_TEL}" class="hover:text-white transition-colors">Call {PHONE_DISPLAY}</a></li>
+                    <p class="text-white font-outfit font-bold text-base mb-3.5">Company</p>
+                    <ul class="space-y-2.5">
+                        <li><a href="/about" class="text-slate-300 hover:text-white transition-colors">About</a></li>
+                        <li><a href="/contact" class="text-slate-300 hover:text-white transition-colors">Contact</a></li>
+                        <li><a href="/privacy" class="text-slate-300 hover:text-white transition-colors">Privacy</a></li>
+                        <li><a href="/terms" class="text-slate-300 hover:text-white transition-colors">Terms of Service</a></li>
+                        <li><a href="tel:{PHONE_TEL}" class="text-white font-semibold hover:text-slate-200 tabular-nums transition-colors">Call {PHONE_DISPLAY}</a></li>
                     </ul>
                 </nav>
-                </div>
             </div>
-            <div class="mt-8 border-t border-slate-800 pt-6 space-y-3 leading-relaxed text-gray-300">
+            <div class="mt-12 border-t border-white/12 pt-8 space-y-3 text-sm leading-relaxed text-slate-300">
                 <p>{esc(DISCLAIMER)}</p>
                 <p>{esc(AVAILABILITY_DISCLAIMER)}</p>
-                <p>&copy; 2026 {esc(BRAND)}. All rights reserved.</p>
+                <p class="text-slate-400 pt-2">&copy; 2026 {esc(BRAND)}. All rights reserved.</p>
             </div>
         </div>
     </footer>"""
@@ -595,8 +596,8 @@ def footer():
 
 def call_button(extra_class=""):
     return (
-        f'<a href="tel:{PHONE_TEL}" class="flex items-center justify-center gap-2 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-extrabold text-base rounded-xl shadow-xl w-full sm:w-auto pulse-btn {extra_class}">'
-        f"📞 Call {PHONE_DISPLAY} — 24/7 Live Emergency Dispatch</a>"
+        f'<a href="tel:{PHONE_TEL}" class="cta-call inline-flex items-center justify-center gap-2.5 px-6 py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-outfit font-bold text-base rounded-md w-full sm:w-auto tabular-nums {extra_class}">'
+        f"{_PHONE_SVG}<span>Call {PHONE_DISPLAY} — 24/7 Live Emergency Dispatch</span></a>"
     )
 
 
@@ -604,17 +605,17 @@ def form_fields(include_email=False, include_priority=False, id_prefix="lead"):
     email = ""
     if include_email:
         email = f"""<div>
-            <label for="{id_prefix}-email" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Email</label>
-            <input type="email" id="{id_prefix}-email" name="email" autocomplete="email" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white text-sm">
+            <label for="{id_prefix}-email" class="block text-sm font-semibold text-ink-900 mb-1.5">Email</label>
+            <input type="email" id="{id_prefix}-email" name="email" autocomplete="email" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
         </div>"""
     priority = ""
     if include_priority:
         priority = f"""<fieldset>
-            <legend class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">How urgent is it?</legend>
+            <legend class="block text-sm font-semibold text-ink-900 mb-2">How urgent is it?</legend>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-                <label class="flex items-center gap-2 p-3 bg-red-950/40 border border-red-500/30 rounded-lg"><input type="radio" name="priority" value="Emergency"> <span>Active backup</span></label>
-                <label class="flex items-center gap-2 p-3 bg-slate-950 border border-slate-800 rounded-lg"><input type="radio" name="priority" value="Urgent"> <span>Needs a visit soon</span></label>
-                <label class="flex items-center gap-2 p-3 bg-slate-950 border border-slate-800 rounded-lg"><input type="radio" name="priority" value="Standard"> <span>Question</span></label>
+                <label class="flex items-center gap-2.5 p-3 bg-white border border-emergency-600/40 rounded-md cursor-pointer text-ink-900"><input type="radio" name="priority" value="Emergency"> <span>Active backup</span></label>
+                <label class="flex items-center gap-2.5 p-3 bg-white border border-stone-300 rounded-md cursor-pointer text-ink-900"><input type="radio" name="priority" value="Urgent"> <span>Needs a visit soon</span></label>
+                <label class="flex items-center gap-2.5 p-3 bg-white border border-stone-300 rounded-md cursor-pointer text-ink-900"><input type="radio" name="priority" value="Standard"> <span>Question</span></label>
             </div>
         </fieldset>"""
     options = "".join(
@@ -622,17 +623,17 @@ def form_fields(include_email=False, include_priority=False, id_prefix="lead"):
     )
     return f"""<form method="post" action="/thank-you" class="space-y-4" onsubmit="event.preventDefault(); window.location.assign('/thank-you');">
         <div>
-            <label for="{id_prefix}-name" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Name</label>
-            <input type="text" id="{id_prefix}-name" name="name" autocomplete="name" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white text-sm">
+            <label for="{id_prefix}-name" class="block text-sm font-semibold text-ink-900 mb-1.5">Name</label>
+            <input type="text" id="{id_prefix}-name" name="name" autocomplete="name" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
         </div>
         <div>
-            <label for="{id_prefix}-phone" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">Phone</label>
-            <input type="tel" id="{id_prefix}-phone" name="phone" autocomplete="tel" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white text-sm">
+            <label for="{id_prefix}-phone" class="block text-sm font-semibold text-ink-900 mb-1.5">Phone</label>
+            <input type="tel" id="{id_prefix}-phone" name="phone" autocomplete="tel" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
         </div>
         {email}
         <div>
-            <label for="{id_prefix}-location" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">City</label>
-            <select id="{id_prefix}-location" name="location" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white text-sm">
+            <label for="{id_prefix}-location" class="block text-sm font-semibold text-ink-900 mb-1.5">City</label>
+            <select id="{id_prefix}-location" name="location" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900">
                 <option value="">Select a city</option>
                 {options}
                 <option value="Other Oakland County">Other Oakland County</option>
@@ -640,11 +641,11 @@ def form_fields(include_email=False, include_priority=False, id_prefix="lead"):
         </div>
         {priority}
         <div>
-            <label for="{id_prefix}-message" class="block text-xs font-bold text-gray-300 uppercase tracking-wider mb-2">What is happening?</label>
-            <textarea id="{id_prefix}-message" name="message" rows="4" class="w-full bg-slate-950 border border-slate-800 rounded-lg px-4 py-3 text-white text-sm"></textarea>
+            <label for="{id_prefix}-message" class="block text-sm font-semibold text-ink-900 mb-1.5">What is happening?</label>
+            <textarea id="{id_prefix}-message" name="message" rows="4" class="w-full bg-white border border-stone-300 rounded-md px-3.5 py-2.5 text-ink-900 text-base focus:border-navy-900"></textarea>
         </div>
-        <button type="submit" class="w-full py-3.5 bg-emergency-600 hover:bg-emergency-700 text-white font-bold rounded-lg text-sm">Show confirmation page</button>
-        <p class="text-xs text-gray-300 leading-relaxed">This form does not save or email your details. For a live connection, call {phone_link()}. Submitting only opens the confirmation page, and your name, phone, and email are not added to the page address.</p>
+        <button type="submit" class="cta-call w-full py-3 bg-navy-900 hover:bg-navy-800 text-white font-outfit font-bold rounded-md text-base cursor-pointer">Show confirmation page</button>
+        <p class="text-sm text-ink-600 leading-relaxed">This form does not save or email your details. For a live connection, call {phone_link()}. Submitting only opens the confirmation page, and your name, phone, and email are not added to the page address.</p>
     </form>"""
 
 
@@ -653,7 +654,7 @@ def render_document(path, title, description, body, crumbs, faqs=None, service=N
     url_path = "/" if path in ("", "/") else f"/{path.strip('/')}"
     crumb_html, crumb_schema = breadcrumbs(crumbs)
     if crumb_html:
-        crumb_html = f'<div class="max-w-6xl mx-auto px-4 pt-6">{crumb_html}</div>'
+        crumb_html = f'<div class="bg-navy-900"><div class="max-w-6xl mx-auto px-4 pt-6">{crumb_html}</div></div>'
     scripts = [json_ld({"@context": "https://schema.org", "@graph": organization_graph()})]
     if crumb_schema:
         scripts.append(json_ld(crumb_schema))
@@ -678,6 +679,9 @@ def render_document(path, title, description, body, crumbs, faqs=None, service=N
     og_type = "article" if article else "website"
     robots_tag = f'<meta name="robots" content="{esc(robots)}">'
     canonical_line = "" if path == "404" else f'    <link rel="canonical" href="{esc(canonical)}">\n'
+    header_script = """<script>
+        (function(){var h=document.getElementById('site-header');if(!h)return;var u=function(){h.classList.toggle('is-scrolled',window.scrollY>8);};window.addEventListener('scroll',u,{passive:true});u();})();
+    </script>"""
     return f"""<!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
@@ -708,39 +712,40 @@ def render_document(path, title, description, body, crumbs, faqs=None, service=N
     <style>{PULSE_CSS}{extra_css}</style>
     {''.join(scripts)}
 </head>
-<body class="font-sans text-gray-200 bg-slate-900 min-h-screen flex flex-col justify-between pb-16 md:pb-0">
+<body class="font-sans text-ink-900 bg-white min-h-screen flex flex-col justify-between pb-16 md:pb-0">
     {header()}
     <main class="flex-grow">
         {crumb_html}
         {body}
     </main>
     {footer()}
+    {header_script}
 </body>
 </html>
 """
 
 
 def service_body(city_slug, service_slug, h1, hero_lead, article_html, images, faq_heading, faqs):
-    name = city_name(city_slug)
     article_html, near_faq = spread_article(article_html, images)
-    return f"""<section class="relative bg-slate-950/40 py-12 md:py-20 px-4 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto text-center">
-            <p class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-red-950/60 border border-red-500/30 text-red-300 rounded-full text-xs font-extrabold uppercase tracking-widest mb-6">🚨 24/7 Emergency Dispatch • Average Arrival: 30–45 Minutes in {esc(name)}, MI</p>
-            <h1 class="text-3xl md:text-5xl font-outfit font-extrabold text-white leading-tight tracking-tight">{esc(h1)}</h1>
-            <p class="text-base md:text-lg text-gray-300 mt-6 leading-relaxed max-w-2xl mx-auto">{hero_lead}</p>
-            <div class="mt-8 flex justify-center">{call_button()}</div>
+    return f"""<section class="bg-navy-900 text-white pt-8 pb-14 md:pt-12 md:pb-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-4xl">
+                <h1 class="text-[2.125rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">{esc(h1)}</h1>
+                <p class="text-base text-slate-200 mt-5 leading-[1.68] max-w-[65ch]">{hero_lead}</p>
+                <div class="mt-8">{call_button()}</div>
+            </div>
         </div>
     </section>
-    <section class="py-16 bg-slate-900 px-4">
-        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
-            <article class="lg:col-span-8 space-y-6 bg-slate-950/40 border border-slate-800/80 p-6 md:p-8 rounded-2xl">
+    <section class="py-14 md:py-16 bg-white px-4">
+        <div class="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
+            <article class="lg:col-span-8 space-y-5">
                 {article_html}
             </article>
             {sidebar(city_slug, service_slug)}
         </div>
     </section>
     {trust_row()}
-    {f'<div class="max-w-3xl mx-auto px-4 pt-12">{near_faq}</div>' if near_faq else ""}
+    {f'<div class="bg-white"><div class="max-w-3xl mx-auto px-4 pt-12">{near_faq}</div></div>' if near_faq else ""}
     {faq_html(faqs, faq_heading)}
     """
 

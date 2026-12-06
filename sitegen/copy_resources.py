@@ -49,7 +49,7 @@ def ext(key_or_url, text):
     """External citation link. Opens in new tab with security attributes."""
     href = SRC.get(key_or_url, key_or_url)
     return (
-        f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">'
+        f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">'
         f"{text}</a>"
     )
 
@@ -65,7 +65,7 @@ def sources_block(items):
     return (
         h2("Sources")
         + p(f"Each source below was opened and read on {VERIFIED}. If a link has moved, search the agency's own website for the page title.")
-        + f'<ul class="list-disc list-inside text-sm text-gray-300 space-y-1.5 pl-2 rs-sources">{lis}</ul>'
+        + f'<ul class="list-disc pl-5 text-base text-ink-700 leading-relaxed space-y-2 rs-sources">{lis}</ul>'
     )
 
 
@@ -77,10 +77,11 @@ NOT_LEGAL_ADVICE = (
 )
 
 RESOURCE_CSS = """
-        .rs-table-wrap { overflow-x: auto; }
-        .rs-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; color: #d1d5db; }
-        .rs-table th, .rs-table td { border: 1px solid #1e293b; padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
-        .rs-table th { color: #fff; background: rgba(2, 6, 23, 0.6); }
+        .rs-table-wrap { overflow-x: auto; border: 1px solid #d5dde6; border-radius: 6px; }
+        .rs-table { width: 100%; border-collapse: collapse; font-size: 0.875rem; color: #334155; background: #ffffff; }
+        .rs-table th, .rs-table td { border-bottom: 1px solid #e2e8f0; padding: 0.75rem 1rem; text-align: left; vertical-align: top; }
+        .rs-table th { color: #0e1b2a; background: #f4f6f8; font-weight: 700; border-bottom: 1px solid #cbd5e1; }
+        .rs-table tbody tr:last-child td { border-bottom: 0; }
 """
 
 
@@ -104,8 +105,8 @@ CLAIM_LEAD = (
 
 def claim_article():
     return "\n".join([
-        '<div class="bg-red-950/40 border border-red-500/30 p-5 rounded-xl space-y-3">'
-        '<p class="text-base font-outfit font-extrabold text-red-300">Not legal advice</p>'
+        '<div class="bg-stone-50 border-l-4 border-emergency-600 p-5 rounded-r-md space-y-2">'
+        '<p class="text-base font-outfit font-bold text-ink-900">Not legal advice</p>'
         + p(esc(NOT_LEGAL_ADVICE)) + "</div>",
         h2("The short version"),
         ol([
@@ -538,16 +539,16 @@ CHECK_LEAD = (
 
 CHECK_CSS = RESOURCE_CSS + """
         .ck-list { list-style: none; padding-left: 0; margin: 0; }
-        .ck-list li { display: flex; gap: 0.6rem; align-items: flex-start; font-size: 0.875rem; line-height: 1.55; color: #d1d5db; padding: 0.35rem 0; border-bottom: 1px dashed #1e293b; }
-        .ck-box { flex: 0 0 auto; width: 1rem; height: 1rem; margin-top: 0.2rem; border: 2px solid #f87171; border-radius: 3px; }
-        .print-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.6rem 1.1rem; border: 1px solid #f87171; border-radius: 0.6rem; color: #fff; background: transparent; font-weight: 700; font-size: 0.875rem; cursor: pointer; }
-        .print-btn:hover { background: rgba(220, 38, 38, 0.2); }
+        .ck-list li { display: flex; gap: 0.75rem; align-items: flex-start; font-size: 1rem; line-height: 1.65; color: #334155; padding: 0.5rem 0; border-bottom: 1px solid #e2e8f0; }
+        .ck-box { flex: 0 0 auto; width: 1.125rem; height: 1.125rem; margin-top: 0.3rem; border: 2px solid #0e1b2a; border-radius: 3px; background: #ffffff; }
+        .print-btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.65rem 1.25rem; border: 1px solid #0e1b2a; border-radius: 6px; color: #0e1b2a; background: #ffffff; font-weight: 600; font-size: 0.875rem; cursor: pointer; transition: background-color 180ms cubic-bezier(0.22, 1, 0.36, 1), color 180ms cubic-bezier(0.22, 1, 0.36, 1); }
+        .print-btn:hover { background: #0e1b2a; color: #ffffff; }
         .print-only { display: none; }
         @media print {
             @page { margin: 0.6in; }
             html, body { background: #fff !important; color: #000 !important; }
             body { padding-bottom: 0 !important; }
-            header, nav, .pulse-btn, .print-btn, .no-print, a[href^="tel:"].fixed, details, #faq { display: none !important; }
+            header, nav, .cta-call, .print-btn, .no-print, a[href^="tel:"].fixed, details, #faq { display: none !important; }
             main section { background: #fff !important; border: 0 !important; padding: 0 !important; }
             main *, footer * { color: #000 !important; background: transparent !important; box-shadow: none !important; }
             h1 { font-size: 20pt !important; }

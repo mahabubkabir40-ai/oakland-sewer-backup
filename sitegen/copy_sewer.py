@@ -183,8 +183,8 @@ def first_ten(city, heading=None):
     )
 
 
-_GUIDE = '<a href="/sewer-backup-claim-guide" class="text-red-400 hover:text-red-300 underline font-medium">sewer backup claim guide</a>'
-_CHECK = '<a href="/basement-flood-checklist" class="text-red-400 hover:text-red-300 underline font-medium">printable basement flood checklist</a>'
+_GUIDE = '<a href="/sewer-backup-claim-guide" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">sewer backup claim guide</a>'
+_CHECK = '<a href="/basement-flood-checklist" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">printable basement flood checklist</a>'
 
 # One claim sentence per city, drawn from each city's own published process (checked 28 Sep 2026).
 CLAIM_LINE = {

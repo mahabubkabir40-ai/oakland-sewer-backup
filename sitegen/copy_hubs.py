@@ -25,7 +25,7 @@ from sitegen.render import a, esc, h2, h3, p, phone_link, ul
 
 def ext(href, text):
     return (
-        f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer" class="text-red-400 hover:text-red-300 underline font-medium">'
+        f'<a href="{esc(href)}" target="_blank" rel="noopener noreferrer" class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors">'
         f"{esc(text)}</a>"
     )
 

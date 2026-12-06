@@ -484,18 +484,19 @@ def prose_body(h1, lead, article, faqs=None, faq_heading="Questions", images=Non
     if images:
         article, near_fig = spread_article(article, images)
         if near_fig:
-            near = f'<div class="max-w-3xl mx-auto px-4 pt-4">{near_fig}</div>'
+            near = f'<div class="bg-white"><div class="max-w-3xl mx-auto px-4 pt-12">{near_fig}</div></div>'
     faq = faq_html(faqs, faq_heading) if faqs else ""
-    return f"""<section class="bg-slate-950/40 py-12 md:py-16 px-4 border-b border-slate-800">
-        <div class="max-w-4xl mx-auto">
-            <p class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-red-950/60 border border-red-500/30 text-red-300 rounded-full text-xs font-extrabold uppercase tracking-widest mb-4">🚨 24/7 Emergency Dispatch • Average Arrival: 30–45 Minutes in Oakland County</p>
-            <h1 class="text-3xl md:text-5xl font-outfit font-extrabold text-white leading-tight">{h1}</h1>
-            <div class="text-base md:text-lg text-gray-300 mt-6 leading-relaxed space-y-4">{lead}</div>
-            <div class="mt-8">{call_button()}</div>
+    return f"""<section class="bg-navy-900 text-white pt-8 pb-14 md:pt-12 md:pb-20 px-4">
+        <div class="max-w-6xl mx-auto">
+            <div class="max-w-4xl">
+                <h1 class="text-[2.125rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">{h1}</h1>
+                <div class="text-base text-slate-200 mt-5 leading-[1.68] space-y-4 max-w-[65ch]">{lead}</div>
+                <div class="mt-8">{call_button()}</div>
+            </div>
         </div>
     </section>
-    <section class="py-12 px-4">
-        <div class="max-w-4xl mx-auto space-y-6">{article}</div>
+    <section class="py-14 md:py-16 bg-white px-4">
+        <div class="max-w-4xl mx-auto space-y-5">{article}</div>
     </section>
     {trust_row()}
     {near}
@@ -506,18 +507,18 @@ def prose_body(h1, lead, article, faqs=None, faq_heading="Questions", images=Non
 def city_directory():
     cards = []
     for slug, name in CITIES:
-        links = [f'<li><a class="text-red-400 hover:text-red-300 underline" href="/{slug}">{esc(name)} overview</a></li>']
+        links = [f'<li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium transition-colors" href="/{slug}">{esc(name)} overview</a></li>']
         for service_slug, label, _stem, _w, _h in CITY_SERVICES:
             links.append(
-                f'<li><a class="text-red-400 hover:text-red-300 underline" href="/{slug}-{service_slug}">{esc(label)}</a></li>'
+                f'<li><a class="text-ink-700 hover:text-emergency-600 underline underline-offset-2 transition-colors" href="/{slug}-{service_slug}">{esc(label)}</a></li>'
             )
         cards.append(
-            f"""<div class="bg-slate-950 border border-red-500/20 p-5 rounded-xl text-left">
-                <h3 class="text-lg font-outfit font-bold text-white mb-3">{esc(name)}</h3>
+            f"""<div class="bg-stone-50 border border-stone-200 p-6 rounded-md text-left">
+                <h3 class="text-base font-outfit font-bold text-ink-900 pb-3 mb-3.5 border-b border-stone-200">{esc(name)}</h3>
                 <ul class="space-y-2 text-sm">{''.join(links)}</ul>
             </div>"""
         )
-    return f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">{"".join(cards)}</div>'
+    return f'<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">{"".join(cards)}</div>'
 
 
 def home_body():
@@ -544,137 +545,139 @@ def home_body():
             "Not automatically. Sewer backup is often excluded unless the policy has an endorsement, and groundwater is often limited. Ask your insurer. Photograph the water before anything is thrown away.",
         ),
     ]
-    services = f"""<section id="services" class="py-16 bg-gray-50 text-slate-900 px-4">
+    arrow_svg = '<svg class="tile-arrow w-4 h-4 text-ink-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7"></path></svg>'
+    services = f"""<section id="services" class="py-16 md:py-20 bg-white text-ink-900 px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-outfit font-extrabold text-center mb-10">Cleanup help you can call for</h2>
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-10">Cleanup help you can call for</h2>
             <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                <a href="/water-damage-restoration" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Water damage restoration</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Extraction, drying, and water damage repair decisions after a flood or backup. Get the scope in writing before work starts.</p>
+                <a href="/water-damage-restoration" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Water damage restoration</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Extraction, drying, and water damage repair decisions after a flood or backup. Get the scope in writing before work starts.</p>
                 </a>
-                <a href="/sewer-backup-cleanup" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Sewer backup cleanup</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Sewage that came up through a floor drain or basement fixture. Open your city for the local steps, then call.</p>
+                <a href="/sewer-backup-cleanup" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Sewer backup cleanup</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Sewage that came up through a floor drain or basement fixture. Open your city for the local steps, then call.</p>
                 </a>
-                <a href="/sewage-extraction" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Sewage extraction</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Removing contaminated water with pumps and protective gear built for sewage. A household vac only spreads it.</p>
+                <a href="/sewage-extraction" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Sewage extraction</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Removing contaminated water with pumps and protective gear built for sewage. A household vac only spreads it.</p>
                 </a>
-                <a href="/flooded-basement-cleanup" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Flooded basement cleanup</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Basement water removal after storms, window wells, or a sump overflow. If a drain backed up, treat the water as sewage.</p>
+                <a href="/flooded-basement-cleanup" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Flooded basement cleanup</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Basement water removal after storms, window wells, or a sump overflow. If a drain backed up, treat the water as sewage.</p>
                 </a>
-                <a href="/sump-pump-repair" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Sump pump repair</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">A stuck, dead, or overflowing pump. If the floor is already wet, you need the water removed as well as the repair.</p>
+                <a href="/sump-pump-repair" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Sump pump repair</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">A stuck, dead, or overflowing pump. If the floor is already wet, you need the water removed as well as the repair.</p>
                 </a>
-                <a href="/basement-sanitization" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Basement sanitization</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Cleaning after sewage or a contaminated flood. Not a routine house-cleaning visit.</p>
+                <a href="/basement-sanitization" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Basement sanitization</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Cleaning after sewage or a contaminated flood. Not a routine house-cleaning visit.</p>
                 </a>
             </div>
         </div>
     </section>"""
-    steps = """<section class="py-16 bg-slate-900 px-4 border-t border-slate-800">
-        <div class="max-w-5xl mx-auto">
-            <h2 class="text-3xl font-outfit font-extrabold text-white text-center mb-10">How a call works</h2>
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl">
-                    <h3 class="text-white font-outfit font-bold mb-2">1. You call</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Call the number above and say your city and whether the water came from a drain, a sump, or a storm.</p>
-                </div>
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl">
-                    <h3 class="text-white font-bold font-outfit mb-2">2. A local crew takes the job</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">They look at the water, tell you what has to come out, and say when they can be there.</p>
-                </div>
-                <div class="bg-slate-950 border border-slate-800 p-6 rounded-2xl">
-                    <h3 class="text-white font-outfit font-bold mb-2">3. Get it in writing</h3>
-                    <p class="text-sm text-gray-300 leading-relaxed">Before anyone starts, ask for a written scope, the price, and proof of license and insurance.</p>
-                </div>
-            </div>
-        </div>
-    </section>"""
-    cities = f"""<section class="py-16 bg-slate-950 px-4 border-t border-slate-800">
+    steps = """<section class="py-16 md:py-20 bg-navy-900 text-white px-4">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-outfit font-extrabold text-white text-center mb-4">Oakland County cities</h2>
-            <p class="text-sm text-gray-300 text-center max-w-3xl mx-auto mb-10">Royal Oak, Troy, Birmingham, Berkley, and Clawson each have pages for sewer backup, sewage extraction, flooded basement cleanup, water damage restoration, sump pump repair, and basement sanitization.</p>
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-white mb-10">How a call works</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="border-t-2 border-emergency-600 pt-5">
+                    <h3 class="text-base font-outfit font-bold text-white mb-2">1. You call</h3>
+                    <p class="text-base text-slate-300 leading-[1.65]">Call the number above and say your city and whether the water came from a drain, a sump, or a storm.</p>
+                </div>
+                <div class="border-t-2 border-white/25 pt-5">
+                    <h3 class="text-base font-outfit font-bold text-white mb-2">2. A local crew takes the job</h3>
+                    <p class="text-base text-slate-300 leading-[1.65]">They look at the water, tell you what has to come out, and say when they can be there.</p>
+                </div>
+                <div class="border-t-2 border-white/25 pt-5">
+                    <h3 class="text-base font-outfit font-bold text-white mb-2">3. Get it in writing</h3>
+                    <p class="text-base text-slate-300 leading-[1.65]">Before anyone starts, ask for a written scope, the price, and proof of license and insurance.</p>
+                </div>
+            </div>
+        </div>
+    </section>"""
+    cities = f"""<section class="py-16 md:py-20 bg-white px-4 border-t border-stone-200">
+        <div class="max-w-6xl mx-auto">
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Oakland County cities</h2>
+            <p class="text-base text-ink-700 leading-[1.65] max-w-[65ch] mb-10">Royal Oak, Troy, Birmingham, Berkley, and Clawson each have pages for sewer backup, sewage extraction, flooded basement cleanup, water damage restoration, sump pump repair, and basement sanitization.</p>
             {city_directory()}
-            <h2 class="text-2xl font-outfit font-extrabold text-white text-center mt-14 mb-4">Find your city and the job</h2>
-            <p class="text-sm text-gray-300 text-center max-w-3xl mx-auto mb-6">If sewage came up a drain, use that city's sewer backup link. Extraction is only the pumping step.</p>
-            <ul class="max-w-3xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-2 text-sm text-gray-300">
-                <li><a class="text-red-400 underline" href="/troy-sewer-cleanup">Sewage cleanup in Troy, MI</a></li>
-                <li><a class="text-red-400 underline" href="/royal-oak-sewer-cleanup">Sewage cleanup in Royal Oak, MI</a></li>
-                <li><a class="text-red-400 underline" href="/birmingham-sewer-cleanup">Sewage cleanup in Birmingham, MI</a></li>
-                <li><a class="text-red-400 underline" href="/berkley-sewer-cleanup">Sewage cleanup in Berkley, MI</a></li>
-                <li><a class="text-red-400 underline" href="/clawson-sewer-cleanup">Sewage cleanup in Clawson, MI</a></li>
-                <li><a class="text-red-400 underline" href="/clawson-flooded-basement">Flooded basement cleanup in Clawson, MI</a></li>
-                <li><a class="text-red-400 underline" href="/berkley-sewage-extraction">Sewage extraction in Berkley, MI</a></li>
-                <li><a class="text-red-400 underline" href="/berkley-basement-sanitization">Basement sanitization in Berkley, MI</a></li>
-                <li><a class="text-red-400 underline" href="/clawson-sewage-extraction">Sewage extraction in Clawson</a></li>
-                <li><a class="text-red-400 underline" href="/clawson-basement-sanitization">Basement sanitization in Clawson</a></li>
-                <li><a class="text-red-400 underline" href="/royal-oak-sewage-extraction">Sewage extraction in Royal Oak</a></li>
-                <li><a class="text-red-400 underline" href="/royal-oak-flooded-basement">Flooded basement cleanup in Royal Oak</a></li>
-                <li><a class="text-red-400 underline" href="/troy-flooded-basement">Flooded basement cleanup in Troy</a></li>
-                <li><a class="text-red-400 underline" href="/troy-basement-sanitization">Basement sanitization in Troy</a></li>
-                <li><a class="text-red-400 underline" href="/birmingham-sewage-extraction">Sewage extraction in Birmingham</a></li>
-                <li><a class="text-red-400 underline" href="/birmingham-basement-sanitization">Basement sanitization in Birmingham</a></li>
-                <li><a class="text-red-400 underline" href="/contact">Contact</a></li>
-                <li><a class="text-red-400 underline" href="/terms">Terms of service</a></li>
-            </ul>
+            <div class="mt-14 pt-10 border-t border-stone-200">
+                <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Find your city and the job</h2>
+                <p class="text-base text-ink-700 leading-[1.65] max-w-[65ch] mb-6">If sewage came up a drain, use that city's sewer backup link. Extraction is only the pumping step.</p>
+                <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-2.5 text-sm">
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/troy-sewer-cleanup">Sewage cleanup in Troy, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/royal-oak-sewer-cleanup">Sewage cleanup in Royal Oak, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/birmingham-sewer-cleanup">Sewage cleanup in Birmingham, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/berkley-sewer-cleanup">Sewage cleanup in Berkley, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/clawson-sewer-cleanup">Sewage cleanup in Clawson, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/clawson-flooded-basement">Flooded basement cleanup in Clawson, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/berkley-sewage-extraction">Sewage extraction in Berkley, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/berkley-basement-sanitization">Basement sanitization in Berkley, MI</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/clawson-sewage-extraction">Sewage extraction in Clawson</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/clawson-basement-sanitization">Basement sanitization in Clawson</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/royal-oak-sewage-extraction">Sewage extraction in Royal Oak</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/royal-oak-flooded-basement">Flooded basement cleanup in Royal Oak</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/troy-flooded-basement">Flooded basement cleanup in Troy</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/troy-basement-sanitization">Basement sanitization in Troy</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/birmingham-sewage-extraction">Sewage extraction in Birmingham</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/birmingham-basement-sanitization">Basement sanitization in Birmingham</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/contact">Contact</a></li>
+                    <li><a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 transition-colors" href="/terms">Terms of service</a></li>
+                </ul>
+            </div>
         </div>
     </section>"""
-    resources = """<section id="resources" class="py-16 bg-gray-50 text-slate-900 px-4">
+    resources = f"""<section id="resources" class="py-16 md:py-20 bg-stone-50 text-ink-900 px-4 border-t border-stone-200">
         <div class="max-w-6xl mx-auto">
-            <h2 class="text-3xl font-outfit font-extrabold text-center mb-4">Homeowner resources</h2>
-            <p class="text-sm text-gray-700 text-center max-w-3xl mx-auto mb-10">Plain-language guides with links to the official city, county and state sources. Information only, not legal advice.</p>
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-3">Homeowner resources</h2>
+            <p class="text-base text-ink-700 leading-[1.65] max-w-[65ch] mb-10">Plain-language guides with links to the official city, county and state sources. Information only, not legal advice.</p>
             <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
-                <a href="/sewer-backup-claim-guide" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Sewer backup claim guide</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Michigan's 45-day written notice rule, what to document, and the claim contact for Royal Oak, Troy, Birmingham, Berkley and Clawson.</p>
+                <a href="/sewer-backup-claim-guide" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Sewer backup claim guide</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Michigan's 45-day written notice rule, what to document, and the claim contact for Royal Oak, Troy, Birmingham, Berkley and Clawson.</p>
                 </a>
-                <a href="/george-w-kuhn-drainage-district" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">George W. Kuhn Drainage District</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">The regional combined sewer district behind many southeast Oakland County basements, and why heavy rain backs it up.</p>
+                <a href="/george-w-kuhn-drainage-district" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">George W. Kuhn Drainage District</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">The regional combined sewer district behind many southeast Oakland County basements, and why heavy rain backs it up.</p>
                 </a>
-                <a href="/basement-flood-checklist" class="bg-white border border-gray-200 p-6 rounded-2xl block hover:border-gray-300">
-                    <h3 class="text-lg font-outfit font-extrabold mb-3">Printable basement flood checklist</h3>
-                    <p class="text-sm text-gray-700 leading-relaxed">Before, during and after a storm, with city sewer numbers, DTE outage reporting and the claim notice step.</p>
+                <a href="/basement-flood-checklist" class="editorial-tile bg-white border border-stone-200 p-6 rounded-md block">
+                    <div class="flex items-center justify-between gap-2 mb-2.5"><h3 class="text-base font-outfit font-bold text-ink-900">Printable basement flood checklist</h3>{arrow_svg}</div>
+                    <p class="text-base text-ink-700 leading-[1.65]">Before, during and after a storm, with city sewer numbers, DTE outage reporting and the claim notice step.</p>
                 </a>
             </div>
         </div>
     </section>"""
-    form = f"""<section id="contact" class="py-16 bg-slate-900 px-4">
-        <div class="max-w-xl mx-auto bg-slate-950 border border-slate-800 p-8 rounded-2xl">
-            <h2 class="text-2xl font-outfit font-bold text-white mb-2">Call first</h2>
-            <p class="text-sm text-gray-300 mb-6">Calling {esc(PHONE_DISPLAY)} is how you reach a crew. This form only opens a confirmation screen.</p>
-            {form_fields(id_prefix="home")}
+    form = f"""<section id="contact" class="py-16 md:py-20 bg-stone-50 px-4 border-t border-stone-200">
+        <div class="max-w-2xl mx-auto">
+            <h2 class="text-[1.625rem] leading-snug tracking-[-0.02em] font-outfit font-bold text-ink-900 mb-2">Call first</h2>
+            <p class="text-base text-ink-700 mb-8 max-w-[65ch]">Calling {esc(PHONE_DISPLAY)} is how you reach a crew. This form only opens a confirmation screen.</p>
+            <div class="bg-white border border-stone-200 p-6 sm:p-8 rounded-md">
+                {form_fields(id_prefix="home")}
+            </div>
         </div>
     </section>"""
-    intro = f"""<section class="relative bg-slate-900 py-12 md:py-20 px-4 border-b border-slate-800">
+    intro = f"""<section class="bg-navy-900 text-white pt-5 pb-12 md:pt-10 md:pb-16 px-4">
         <div class="max-w-6xl mx-auto">
-            <div class="mb-8 bg-red-950/70 border border-red-500/30 rounded-xl p-4 text-center">
-                <p class="text-sm text-red-300 leading-relaxed">Sewage in a basement is contaminated water. Keep people and pets out. Do not wade in if it has reached outlets or the furnace.</p>
+            <div class="border-l-2 border-emergency-600 pl-3.5 py-0.5 mb-5 md:mb-7 max-w-3xl">
+                <p class="text-sm text-slate-200 leading-snug">Sewage in a basement is contaminated water. Keep people and pets out. Do not wade in if it has reached outlets or the furnace.</p>
             </div>
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
-                <div class="lg:col-span-7">
-                    <p class="inline-flex items-center gap-1.5 px-3.5 py-1.5 bg-red-950/60 border border-red-500/30 text-red-300 rounded-full text-xs font-extrabold uppercase tracking-widest mb-4">🚨 24/7 Emergency Dispatch • Average Arrival: 30–45 Minutes in Oakland County</p>
-                    <h1 class="text-3xl md:text-5xl font-outfit font-extrabold text-white leading-tight">24/7 Emergency Sewer Backup &amp; Sewage Cleanup in Oakland County, MI</h1>
-                    <p class="text-base md:text-lg text-gray-300 mt-6 leading-relaxed">🚨 24/7 Live Emergency Dispatch: Average arrival time of 30–45 minutes across Oakland County. Dispatched certified response teams arrive equipped with commercial truck-mounted extraction units, industrial dehumidifiers, and thermal moisture sensors to stop damage fast. We provide direct insurance billing to all major carriers to minimize your out-of-pocket costs.</p>
-                    <p class="text-sm text-gray-300 mt-4 leading-relaxed">County pages: <a class="text-red-400 underline" href="/sewer-backup-cleanup">sewage cleanup and sewer backup in Oakland County</a>, <a class="text-red-400 underline" href="/flooded-basement-cleanup">basement flood cleanup in Oakland County</a>, and <a class="text-red-400 underline" href="/water-damage-restoration">water damage restoration</a>. If a drain backed up, that is sewage, not a rain flood.</p>
-                    <div class="mt-8">{call_button()}</div>
-                </div>
-                <div class="lg:col-span-5">
-                    {picture(photos[0]["src"], photos[0]["alt"], photos[0]["width"], photos[0]["height"], eager=True, css="w-full h-64 md:h-80 object-cover rounded-2xl border border-slate-800")}
-                </div>
+            <div class="max-w-5xl">
+                <h1 class="text-[1.75rem] sm:text-[2.5rem] md:text-[3.125rem] font-outfit font-extrabold text-white leading-[1.08] tracking-[-0.03em]">24/7 Emergency Sewer Backup &amp; Sewage Cleanup in Oakland County, MI</h1>
+                <p class="text-base text-slate-200 mt-4 md:mt-5 leading-[1.62] max-w-[65ch]">24/7 Live Emergency Dispatch: Average arrival time of 30–45 minutes across Oakland County. Dispatched certified response teams arrive equipped with commercial truck-mounted extraction units, industrial dehumidifiers, and thermal moisture sensors to stop damage fast. We provide direct insurance billing to all major carriers to minimize your out-of-pocket costs.</p>
+                <p class="text-sm text-slate-300 mt-3.5 leading-relaxed max-w-[65ch]">County pages: <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/sewer-backup-cleanup">sewage cleanup and sewer backup in Oakland County</a>, <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/flooded-basement-cleanup">basement flood cleanup in Oakland County</a>, and <a class="text-white hover:text-slate-200 underline underline-offset-2 font-medium" href="/water-damage-restoration">water damage restoration</a>. If a drain backed up, that is sewage, not a rain flood.</p>
+                <div class="mt-5 md:mt-7">{call_button()}</div>
+            </div>
+            <div class="mt-8 md:mt-10">
+                {picture(photos[0]["src"], photos[0]["alt"], photos[0]["width"], photos[0]["height"], eager=True, css="w-full h-64 sm:h-80 md:h-[400px] object-cover rounded-md border border-white/10")}
             </div>
         </div>
     </section>"""
     mid = ""
     if len(photos) > 1:
-        mid = f'<div class="bg-slate-900 px-4 pb-8"><div class="max-w-3xl mx-auto">{content_figure(photos[1])}</div></div>'
+        mid = f'<div class="bg-white px-4 pt-12 pb-4"><div class="max-w-4xl mx-auto">{content_figure(photos[1])}</div></div>'
     near_faq = ""
     if len(photos) > 2:
-        near_faq = f'<div class="max-w-3xl mx-auto px-4 pt-12">{content_figure(photos[2])}</div>'
+        near_faq = f'<div class="bg-white px-4 pt-12"><div class="max-w-3xl mx-auto">{content_figure(photos[2])}</div></div>'
     return intro + trust_row() + services + steps + mid + resources + cities + form + near_faq + faq_html(home_faqs, "Questions about a sewer backup"), home_faqs
 
 
@@ -903,7 +906,7 @@ def main():
     thank_body = prose_body(
         "Call if water is in the house",
         f"<p>{esc(THANK_YOU[0][1])}</p><p>{esc(THANK_YOU[1][1])}</p>",
-        p(f"Return to the <a class=\"text-red-400 underline\" href=\"/\">home page</a> or open <a class=\"text-red-400 underline\" href=\"/services\">services</a>."),
+        p(f"Return to the <a class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium\" href=\"/\">home page</a> or open <a class=\"text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium\" href=\"/services\">services</a>."),
     )
     remember(
         "thank-you",
@@ -916,9 +919,9 @@ def main():
     )
 
     missing_links = ul(
-        [f'<a class="text-red-400 underline" href="{href}">{esc(label)}</a>' for href, label in SERVICE_HUBS]
-        + [f'<a class="text-red-400 underline" href="{href}">{esc(label)}</a>' for href, label in RESOURCE_LINKS]
-        + [f'<a class="text-red-400 underline" href="/{slug}">{esc(name)}</a>' for slug, name in CITIES]
+        [f'<a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium" href="{href}">{esc(label)}</a>' for href, label in SERVICE_HUBS]
+        + [f'<a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium" href="{href}">{esc(label)}</a>' for href, label in RESOURCE_LINKS]
+        + [f'<a class="text-emergency-600 hover:text-emergency-700 underline underline-offset-2 font-medium" href="/{slug}">{esc(name)}</a>' for slug, name in CITIES]
     )
     remember(
         "404",
